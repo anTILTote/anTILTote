@@ -8,6 +8,8 @@ obj/
 .vs/
 
 # Local runtime/export artifacts & large release binaries (uploaded to GitHub Releases, not Git history!)
+.wrangler/
+mural-worker/.wrangler/
 Atestados/
 release/Atestados/
 release/brand_kit/

@@ -13,10 +13,10 @@
     {
       "binding": "DB",
       "database_name": "antiltote_mural_db",
-      "database_id": "SUBSTITUA_PELO_ID_DO_D1"
+      "database_id": "68b4fb5d-700f-49d0-b152-f7553d271466"
     }
   ],
   "vars": {
-    "ALLOWED_ORIGIN": "*"
+    "ALLOWED_ORIGIN": "https://antiltote.github.io"
   }
 }
