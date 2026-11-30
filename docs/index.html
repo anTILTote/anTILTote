@@ -4,7 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>anTILTote v1.0 — O Antídoto Gratuito Contra o River de 2,27%</title>
-  <meta name="description" content="Free open-source portable anti-tilt toy for Windows 10/11: 60fps River ICU ECG, Lucky Raffle Spin, Jinx Stamp for multiway %, 3-Stage Squeeze, Paper Medical Card & Bad Beat Wall.">
+  <meta name="description" content="Free open-source portable anti-tilt toy for Windows 10/11: 60fps River ICU ECG, Lucky Raffle Spin, Jinx Stamp for multiway %, River Vault, 3-Stage Squeeze, Paper Medical Card & Bad Beat Wall.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://antiltote.github.io/anTILTote/">
+  <meta property="og:title" content="anTILTote v1.0 — The Free Antidote Against the 2.27% River">
+  <meta property="og:description" content="60fps River ICU ECG (82→215 BPM), crooked ±15° Jinx Stamps, River Vault, 3-stage Squeeze & 10 printable ER Medical Notes. 100% free, open-source & offline for Windows.">
+  <meta property="og:image" content="https://antiltote.github.io/anTILTote/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="anTILTote v1.0 — The Free Antidote Against the 2.27% River">
+  <meta name="twitter:description" content="60fps River ICU ECG (82→215 BPM), crooked ±15° Jinx Stamps, River Vault, 3-stage Squeeze & 10 printable ER Medical Notes. 100% free & offline.">
+  <meta name="twitter:image" content="https://antiltote.github.io/anTILTote/assets/og-card.png">
   <link rel="icon" type="image/png" href="assets/anTILTote_256.png">
   <style>
     :root {
@@ -454,6 +465,35 @@
     .trust-body { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: #334155; display: flex; flex-direction: column; gap: 8px; }
     .hash-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.74rem; color: #065F46; background: var(--paper); padding: 7px 10px; border-radius: 8px; word-break: break-all; }
 
+    /* Discreet Cinema Modal for 60fps Real-Table Demo Video */
+    .demo-modal-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(7, 10, 16, 0.84);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .demo-modal-backdrop.open { display: flex; }
+    .demo-modal-card {
+      width: 100%; max-width: 820px;
+      background: #0F172A; border: 1.5px solid #10B981;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+    }
+    .demo-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 16px; background: #0B111C; border-bottom: 1px solid #1E293B;
+      color: #F8FAFC; font-weight: 900; font-size: 0.9rem;
+    }
+    .demo-modal-close {
+      background: #1E293B; color: #E2E8F0; border: 1px solid #334155;
+      border-radius: 8px; padding: 4px 10px; font-weight: 900; cursor: pointer;
+    }
+    .demo-modal-close:hover { background: #334155; color: #FFFFFF; }
+    .demo-modal-video {
+      display: block; width: 100%; max-height: 76vh; background: #000000;
+    }
+
     @media (max-width: 720px) {
       .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links .hide-sm { display: none; }
@@ -516,6 +556,9 @@
             </button>
             <button id="testSqueezeBtn" class="btn btn-paper" style="padding: 6px 11px; font-size: 0.79rem;" type="button">
               🔥 Testar Squeeze 3x
+            </button>
+            <button id="watchDemoBtn" class="btn btn-paper" style="padding: 6px 11px; font-size: 0.79rem; border-color:#059669; background:#ECFDF5; color:#047857;" type="button">
+              🎬 Demo Real (26s)
             </button>
           </div>
         </div>
@@ -669,6 +712,19 @@
     </div>
   </footer>
 
+  <!-- Discreet 60fps Real-Table Demo Modal (PT-BR & EN, lazy-loaded only on click) -->
+  <div id="demoVideoModal" class="demo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="demo-modal-card">
+      <div class="demo-modal-head">
+        <span id="demoModalTitle">🎬 anTILTote v1.0 na Mesa Real (60fps + Áudio)</span>
+        <button id="closeDemoModalBtn" class="demo-modal-close" type="button" aria-label="Fechar / Close">✕</button>
+      </div>
+      <video id="demoVideoPlayer" class="demo-modal-video" controls playsinline preload="none" poster="assets/demo-thumb-pt.png">
+        <source id="demoVideoSource" src="assets/demo-pt.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
   <script>
     // QUICK SETUP:
     // 1) Official public GitHub repo & Release download source.
@@ -696,6 +752,10 @@
         testZica: "🧿 Carimbo Zica (Alt+Z)",
         testVault: "🔒 Cofre do River (Alt+S)",
         testSqueeze: "🔥 Testar Squeeze 3x",
+        watchDemo: "🎬 Demo Real (26s)",
+        demoModalTitle: "🎬 anTILTote v1.0 na Mesa Real (60fps + Áudio)",
+        demoVideoSrc: "assets/demo-pt.mp4",
+        demoVideoPoster: "assets/demo-thumb-pt.png",
         vaultTitle: "COFRE DO RIVER",
         vaultMemes: [
           "SE O COFRE NÃO ABRIR, NÃO BATEU!",
@@ -791,6 +851,10 @@
         testZica: "🧿 Jinx Stamp (Alt+Z)",
         testVault: "🔒 River Vault (Alt+S)",
         testSqueeze: "🔥 Test 3-Stage Squeeze",
+        watchDemo: "🎬 60fps Demo (26s)",
+        demoModalTitle: "🎬 anTILTote v1.0 Live on a Table (60fps + Audio)",
+        demoVideoSrc: "assets/demo-en.mp4",
+        demoVideoPoster: "assets/demo-thumb-en.png",
         vaultTitle: "RIVER VAULT",
         vaultMemes: [
           "IF THE VAULT STAYS SHUT, IT MISSED!",
@@ -917,6 +981,16 @@
       document.getElementById("testZicaBtn").textContent = t.testZica;
       document.getElementById("testVaultBtn").textContent = t.testVault;
       document.getElementById("testSqueezeBtn").textContent = t.testSqueeze;
+      document.getElementById("watchDemoBtn").textContent = t.watchDemo;
+      document.getElementById("demoModalTitle").textContent = t.demoModalTitle;
+      const vid = document.getElementById("demoVideoPlayer");
+      const srcEl = document.getElementById("demoVideoSource");
+      if (vid && srcEl && srcEl.getAttribute("src") !== t.demoVideoSrc) {
+        vid.pause();
+        vid.poster = t.demoVideoPoster;
+        srcEl.setAttribute("src", t.demoVideoSrc);
+        vid.load();
+      }
 
       document.getElementById("mUtiTitle").textContent = t.mUtiTitle;
       document.getElementById("mUtiDesc").textContent = t.mUtiDesc;
@@ -1145,6 +1219,27 @@
         requestAnimationFrame(() => vault.classList.add("show"));
         hideTimer = setTimeout(closeVault, 3900);
       });
+    })();
+
+    (function wireDemoVideoModal() {
+      const modal = document.getElementById("demoVideoModal");
+      const openBtn = document.getElementById("watchDemoBtn");
+      const closeBtn = document.getElementById("closeDemoModalBtn");
+      const vid = document.getElementById("demoVideoPlayer");
+
+      function closeModal() {
+        modal.classList.remove("open");
+        vid.pause();
+      }
+
+      openBtn.addEventListener("click", () => {
+        modal.classList.add("open");
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      });
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
     })();
 
     // === MURAL DA UTI v2.1: 1-Field Official Public Replayer Links (Zero Free-Text) ===
