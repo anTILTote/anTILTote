@@ -71,6 +71,31 @@ public sealed class DonateWalletsConfig
             .Where(static w => w is not null && !string.IsNullOrWhiteSpace(w.Network) && w.IsConfigured())
             .ToList();
 
+    /// <summary>
+    /// Built-in official 1 BB tip options compiled directly into the signed/hashed binary.
+    /// Prevents third-party tampering via external editable JSON files alongside the executable.
+    /// </summary>
+    public static DonateWalletsConfig CreateOfficialBuiltIn() => new()
+    {
+        Note = "Built-in official tip links and crypto addresses (100% optional, offline QR generation).",
+        Links =
+        [
+            new DonateLinkEntry { Platform = "LivePix (Pix BR)", Url = "https://livepix.gg/antiltote", Note = "Pix instantâneo · Brasil" },
+            new DonateLinkEntry { Platform = "Ko-fi (Global)", Url = "https://ko-fi.com/antiltote", Note = "0% platform fee · Card / Apple Pay" }
+        ],
+        Wallets =
+        [
+            new DonateWalletEntry { Network = "Bitcoin (BTC)", Symbol = "BTC", Address = "bc1qpnxwyt67flad8eywrlhrgvfzncnmu30v83nxan", Note = "Bitcoin SegWit" },
+            new DonateWalletEntry { Network = "USDT / USDC (Tron · TRC-20)", Symbol = "USDT-TRC20", Address = "TDpc7W1VNGWb8FkTHgiUopygdH3dKMGE7n", Note = "Tron Network" },
+            new DonateWalletEntry { Network = "USDT / USDC (Solana · SPL)", Symbol = "SOL / USDC", Address = "ApGtQtbscdNHdKsU5pmosbiETvnFzrpzPitCb5TcD9BB", Note = "Solana · instant" },
+            new DonateWalletEntry { Network = "USDT / USDC (Base)", Symbol = "USDC-BASE", Address = "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745", Note = "Base L2" },
+            new DonateWalletEntry { Network = "USDT / USDC (BNB · BEP-20)", Symbol = "USDT-BEP20", Address = "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745", Note = "BNB Smart Chain" },
+            new DonateWalletEntry { Network = "USDT / USDC (Polygon)", Symbol = "USDC-POL", Address = "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745", Note = "Polygon PoS" },
+            new DonateWalletEntry { Network = "Ethereum (ETH · ERC-20)", Symbol = "ETH", Address = "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745", Note = "Ethereum" },
+            new DonateWalletEntry { Network = "USDT / USDC (Ethereum · ERC-20)", Symbol = "USDT-ERC20", Address = "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745", Note = "Ethereum ERC-20" }
+        ]
+    };
+
     public static DonateWalletsConfig CreateDefaultTemplate() => new()
     {
         Note = "Opcional: substitua SEU_PERFIL_AQUI / SUA_CARTEIRA_AQUI apenas nas opções que quiser exibir (cada opção preenchida gera QR Code automático 100% offline!). Entradas não preenchidas ficam ocultas.",

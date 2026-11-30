@@ -100,26 +100,10 @@ public sealed class ConfigStore
 
     public DonateWalletsConfig LoadDonateWallets(string? directoryOverride = null)
     {
-        string searchDir = directoryOverride ?? AppContext.BaseDirectory;
-        string path = Path.Combine(searchDir, "donate_wallets.json");
-        try
-        {
-            if (File.Exists(path))
-            {
-                string json = File.ReadAllText(path);
-                DonateWalletsConfig? parsed = JsonSerializer.Deserialize<DonateWalletsConfig>(json, JsonOptions);
-                if (parsed is not null)
-                {
-                    return parsed;
-                }
-            }
-        }
-        catch
-        {
-            // Ignore malformed optional file.
-        }
-
-        return DonateWalletsConfig.CreateDefaultTemplate();
+        // Always serve the compiled built-in official addresses/links — never load an external editable JSON
+        // so nobody can tamper with a loose file alongside anTILTote.exe while preserving its official SHA-256!
+        _ = directoryOverride;
+        return DonateWalletsConfig.CreateOfficialBuiltIn();
     }
 
     public string ResolveWritableAtestadosDirectory()

@@ -106,6 +106,24 @@ public sealed class ConfigAndStatsPersistenceTests
         IReadOnlyList<DonateWalletEntry> active = template.GetActiveWallets();
         Assert.Single(active);
         Assert.Equal("BTC", active[0].Symbol);
+
+        // Built-in official wallets are compiled inside the binary and immune to external JSON file tampering!
+        string tempDir = Path.Combine(Path.GetTempPath(), $"anTILTote_tamper_{Guid.NewGuid():N}");
+        try
+        {
+            Directory.CreateDirectory(tempDir);
+            File.WriteAllText(Path.Combine(tempDir, "donate_wallets.json"), """{"links":[{"platform":"Evil","url":"https://evil.example/steal"}]}""");
+            ConfigStore store = new(tempDir);
+            DonateWalletsConfig loaded = store.LoadDonateWallets(tempDir);
+            Assert.Equal(2, loaded.GetActiveLinks().Count);
+            Assert.Contains(loaded.GetActiveLinks(), l => l.Url == "https://livepix.gg/antiltote");
+            Assert.Contains(loaded.GetActiveLinks(), l => l.Url == "https://ko-fi.com/antiltote");
+            Assert.Equal(8, loaded.GetActiveWallets().Count);
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir)) Directory.Delete(tempDir, recursive: true);
+        }
     }
 
     [Fact]
