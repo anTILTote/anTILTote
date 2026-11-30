@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>anTILTote v1.0 — O Antídoto Gratuito Contra o River de 2,27%</title>
+  <meta name="description" content="Free open-source portable anti-tilt toy for Windows 10/11: 60fps River ICU ECG, Lucky Raffle Spin, Jinx Stamp for multiway %, 3-Stage Squeeze, Paper Medical Card & Bad Beat Wall.">
+  <link rel="icon" type="image/png" href="assets/anTILTote_256.png">
+  <style>
+    :root {
+      --paper: #FAF7EC;
+      --paper-2: #F2EDE0;
+      --card: #FFFFFF;
+      --border: #D6CEB8;
+      --ink: #1E293B;
+      --muted: #5C6B82;
+      --bic: #1D4ED8;
+      --emerald: #059669;
+      --emerald-hi: #10B981;
+      --red: #DC2626;
+      --amber: #D97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--paper);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(29, 78, 216, 0.045) 31px,
+          rgba(29, 78, 216, 0.045) 32px
+        );
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+
+    .tarja-bar {
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 7px 14px;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(250, 247, 236, 0.93);
+      border-bottom: 1.5px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 3px 10px rgba(0,0,0,0.14); }
+    .wordmark { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+    .wordmark .an { color: var(--ink); }
+    .wordmark .tilt { color: var(--red); }
+    .wordmark .ote { color: var(--emerald); }
+    .ver-pill {
+      font-size: 0.7rem; font-weight: 900; color: #047857;
+      background: #ECFDF5; border: 1.2px solid var(--emerald);
+      padding: 2px 7px; border-radius: 6px; margin-left: 6px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 7px; }
+
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      background: var(--card); border: 1.3px solid var(--border);
+      border-radius: 10px; padding: 2px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.76rem; font-weight: 900; padding: 5px 8px;
+      border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--emerald); color: #FFFFFF; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 800; border-radius: 12px; text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.18s ease;
+      cursor: pointer; border: none; font-size: 0.94rem;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-hi), var(--emerald));
+      color: #FFFFFF; padding: 13px 22px;
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(5, 150, 105, 0.38); }
+    .btn-paper {
+      background: var(--card); color: var(--ink);
+      border: 1.4px solid var(--border); padding: 11px 16px; font-size: 0.9rem;
+    }
+    .btn-paper:hover { background: var(--paper-2); border-color: #94A3B8; }
+
+    /* Hero */
+    .hero { padding: 36px 0 24px; text-align: center; }
+    .rx-stamp-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #FEF2F2; border: 1.5px dashed var(--red);
+      color: #B91C1C; font-size: 0.8rem; font-weight: 900;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+      transform: rotate(-1deg);
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 5vw, 3.2rem);
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
+      max-width: 780px; margin: 0 auto 12px; color: #0F172A;
+    }
+    .hero h1 .em { color: var(--emerald); }
+    .hero h1 .danger { color: var(--red); }
+    .hero p.lead {
+      font-size: clamp(0.98rem, 2.1vw, 1.12rem);
+      color: var(--muted); max-width: 650px; margin: 0 auto 22px;
+    }
+    .hand-note {
+      font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+      color: var(--bic); font-weight: 700;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+
+    /* Interactive 6-Mode Live Stage */
+    .stage-wrapper {
+      max-width: 780px; margin: 0 auto;
+      background: var(--card);
+      border: 1.8px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .stage-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+      padding-bottom: 10px; border-bottom: 1px dashed var(--border);
+    }
+    .stage-title { font-size: 0.86rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .stage-screen {
+      position: relative;
+      height: 196px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0B0E14;
+      border: 2px solid #1E293B;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+    .stage-underneath {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 45%, #165B3A, #0C3522);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px;
+    }
+    .felt-card {
+      width: 54px; height: 76px; border-radius: 8px; background: #FFFFFF;
+      border: 1.5px solid #CBD5E1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-weight: 900; font-size: 1.25rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .felt-card.red { color: #DC2626; }
+    .felt-card.black { color: #0F172A; }
+    .felt-card.river-hit { border: 2.5px solid #EF4444; box-shadow: 0 0 18px rgba(239,68,68,0.65); }
+
+    .mask-layer {
+      position: absolute; inset: 0;
+      transition: clip-path 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      clip-path: inset(0 0 0 0);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .mask-layer.shake { animation: microShake 0.13s infinite; }
+    @keyframes microShake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(1.8px, -1.2px); }
+      50% { transform: translate(-1.8px, 1.2px); }
+      75% { transform: translate(1.2px, 1.5px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .preview-uti {
+      width: 100%; height: 100%; padding: 14px 18px;
+      background-color: #071310;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.10) 1px, transparent 1px),
+        linear-gradient(180deg, #071612, #0A1019);
+      background-size: 18px 18px, 18px 18px, 100% 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #F8FAFC;
+    }
+    .uti-row { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 0.85rem; }
+    .uti-bpm { font-size: 1.35rem; font-variant-numeric: tabular-nums; color: #34D399; }
+    .ecg-svg { width: 100%; height: 74px; }
+    .ecg-line {
+      fill: none; stroke: #34D399; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 980; stroke-dashoffset: 980; animation: drawEcg 2.2s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(52,211,153,0.85));
+    }
+    @keyframes drawEcg { from { stroke-dashoffset: 980; } to { stroke-dashoffset: 0; } }
+    .uti-banner {
+      text-align: center; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.04em;
+      padding: 5px 10px; border-radius: 8px; background: rgba(15,23,42,0.78); border: 1px solid #34D399;
+    }
+
+    .preview-raffle {
+      width: 100%; height: 100%; padding: 14px;
+      background: linear-gradient(180deg, #111622, #090C13);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: center;
+    }
+    .reel {
+      height: 118px; border-radius: 10px; background: #0E1420;
+      border: 1.8px solid #10B981; display: flex; align-items: center; justify-content: center;
+      font-size: 2.3rem; box-shadow: inset 0 12px 16px rgba(0,0,0,0.65), inset 0 -12px 16px rgba(0,0,0,0.65), 0 0 14px rgba(16,185,129,0.25);
+      transition: transform 0.14s ease;
+    }
+    .reel.pop { transform: scale(1.08); border-color: #34D399; box-shadow: 0 0 22px rgba(52,211,153,0.65); }
+
+    .preview-caution {
+      width: 100%; height: 100%; position: relative; overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #F59E0B, #F59E0B 24px, #111318 24px, #111318 48px);
+      background-size: 200% 200%;
+      animation: scrollTape 3s linear infinite;
+      display: flex; align-items: center; justify-content: center;
+    }
+    @keyframes scrollTape { from { background-position: 0 0; } to { background-position: 136px 0; } }
+    .caution-plate {
+      background: rgba(11,14,20,0.92); border: 2px solid #F59E0B; color: #FCD34D;
+      padding: 10px 18px; border-radius: 9px; font-weight: 900; font-size: 1rem;
+      transform: rotate(-2.5deg); box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+      text-align: center;
+    }
+    .preview-tantofaz {
+      width: 100%; height: 100%; padding: 20px;
+      background: linear-gradient(135deg, #131928, #0B0E14);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: #F8FAFC; font-size: 1.35rem; font-weight: 900;
+    }
+    .preview-zen {
+      width: 100%; height: 100%; background: #0B0E14; position: relative;
+      display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 0.85rem; font-weight: 700;
+    }
+    .zen-bar {
+      position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+      background: #10B981; box-shadow: 0 0 12px #10B981;
+      animation: zenSweep 5s linear infinite;
+    }
+    @keyframes zenSweep { from { width: 100%; } to { width: 0%; } }
+    .preview-foto {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0F172A, #1E293B);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      color: #E2E8F0; text-align: center; padding: 14px;
+    }
+
+    /* Interactive River Vault ("COFRE DO RIVER" · Alt+S) Live Demo Overlay */
+    .vault-overlay {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 176px; height: 184px;
+      transform: translate(-50%, -50%) scale(0.82);
+      opacity: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #334155 0%, #1E293B 48%, #0F172A 100%);
+      border: 2.5px solid #94A3B8;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.18);
+      padding: 8px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      z-index: 6;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .vault-overlay.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    .vault-rivet {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #E2E8F0, #64748B);
+    }
+    .vault-rivet.tl { top: 4px; left: 4px; }
+    .vault-rivet.tr { top: 4px; right: 4px; }
+    .vault-rivet.bl { bottom: 4px; left: 4px; }
+    .vault-rivet.br { bottom: 4px; right: 4px; }
+    .vault-inner {
+      flex: 1; border: 1.3px solid #475569; border-radius: 8px;
+      background: rgba(11, 18, 32, 0.45);
+      padding: 6px 6px 5px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
+    }
+    .vault-top {
+      width: 100%; background: rgba(15,23,42,0.88); border: 1.2px solid #EF4444;
+      border-radius: 6px; padding: 3px 6px;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 0.68rem; font-weight: 900; color: #F8FAFC; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .vault-led {
+      width: 7px; height: 7px; border-radius: 50%; background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+      animation: vaultLedPulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes vaultLedPulse {
+      0% { background: #34D399; box-shadow: 0 0 8px #34D399; }
+      100% { background: #EF4444; box-shadow: 0 0 10px #EF4444; }
+    }
+    .vault-wheel-svg {
+      width: 68px; height: 68px;
+      animation: vaultSpin 2.6s linear infinite;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.55));
+    }
+    @keyframes vaultSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .vault-meme {
+      width: 100%; background: rgba(17,24,39,0.9); border: 1.2px solid #F59E0B;
+      border-radius: 6px; padding: 3px 5px;
+      font-size: 0.6rem; line-height: 1.18; font-weight: 900; color: #FCD34D;
+      text-align: center;
+    }
+
+    .modes-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; margin-top: 14px; text-align: left;
+    }
+    .mode-card {
+      background: var(--paper); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px; cursor: pointer; position: relative;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .mode-card:hover { background: var(--paper-2); border-color: #64748B; transform: translateY(-1px); }
+    .mode-card.active {
+      background: #ECFDF5; border-color: var(--emerald); border-width: 2px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.14);
+    }
+    .mode-card h3 { font-size: 0.95rem; font-weight: 900; color: var(--ink); margin-bottom: 3px; }
+    .mode-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .top-badge {
+      position: absolute; top: 9px; right: 9px; font-size: 0.65rem; font-weight: 900;
+      background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5;
+      padding: 1px 6px; border-radius: 5px;
+    }
+
+    section { padding: 34px 0; }
+    .section-title { font-size: clamp(1.38rem, 3vw, 1.9rem); font-weight: 900; text-align: center; margin-bottom: 8px; color: #0F172A; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 640px; margin: 0 auto 22px; font-size: 0.95rem; }
+
+    /* Mural da UTI v2.1 */
+    .mural-card-shell {
+      background: var(--card); border: 1.6px solid var(--border);
+      border-radius: 18px; padding: 18px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    }
+    .mural-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: var(--paper); color: var(--muted); border: 1.3px solid var(--border);
+      padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+    }
+    .tab-btn.active { background: #ECFDF5; color: #047857; border-color: var(--emerald); }
+
+    .link-submit-bar {
+      background: var(--paper); border: 1.5px dashed var(--emerald);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 16px;
+    }
+    .link-submit-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .f-input {
+      flex: 1 1 280px; background: #FFFFFF; border: 1.3px solid var(--border); border-radius: 10px;
+      padding: 10px 13px; font-size: 0.9rem; font-weight: 600; color: var(--ink);
+    }
+    .f-input:focus { outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+
+    .hands-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 13px; }
+    .hand-item {
+      background: var(--paper); border: 1.4px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .hand-item:hover { border-color: #94A3B8; transform: translateY(-1px); }
+    .hand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .replayer-badge {
+      background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 900;
+    }
+    .hand-num {
+      font-size: 0.75rem; font-weight: 900; color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .hand-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 1.02rem; font-weight: 900; color: #0F172A;
+      word-break: break-all; text-decoration: none;
+    }
+    .hand-code:hover { color: var(--emerald); text-decoration: underline; }
+    .hand-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .replay-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ECFDF5; border: 1.3px solid var(--emerald); color: #047857;
+      padding: 6px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 900; text-decoration: none;
+    }
+    .replay-btn:hover { background: #D1FAE5; }
+    .fire-btn {
+      background: #FFFFFF; border: 1.3px solid var(--border); color: var(--ink);
+      padding: 6px 12px; border-radius: 9px; font-weight: 900; font-size: 0.82rem; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .fire-btn:hover { border-color: #F87171; }
+    .fire-btn:active { transform: scale(0.95); }
+    .fire-btn.voted { background: #FEF2F2; border-color: var(--red); color: #B91C1C; }
+
+    .atestado-frame {
+      background: var(--card); border: 1.6px solid var(--border);
+      border-radius: 18px; padding: 16px; text-align: center;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+    .atestado-frame img { width: 100%; max-width: 860px; height: auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.22); }
+
+    .f-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1.5px solid var(--border); color: var(--ink);
+      padding: 8px 13px; border-radius: 11px; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .f-btn:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .f-btn:active { transform: scale(0.97); }
+    .f-btn.voted { background: #ECFDF5; border-color: var(--emerald); color: #047857; box-shadow: 0 4px 12px rgba(5,150,105,0.16); }
+    .cnt-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: var(--paper-2); color: #334155; border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 900;
+    }
+    .f-btn.voted .cnt-pill { background: var(--emerald); color: #FFFFFF; border-color: var(--emerald); }
+
+    footer {
+      border-top: 1.5px solid var(--border); background: var(--paper-2);
+      padding: 24px 0 38px; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 16px;
+    }
+    details.trust-drawer {
+      max-width: 760px; margin: 14px auto 0; text-align: left;
+      background: var(--card); border: 1.2px solid var(--border); border-radius: 12px; padding: 10px 14px;
+    }
+    details.trust-drawer summary {
+      cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.84rem;
+      list-style: none; text-align: center;
+    }
+    details.trust-drawer summary::-webkit-details-marker { display: none; }
+    .trust-body { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: #334155; display: flex; flex-direction: column; gap: 8px; }
+    .hash-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.74rem; color: #065F46; background: var(--paper); padding: 7px 10px; border-radius: 8px; word-break: break-all; }
+
+    @media (max-width: 720px) {
+      .modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links .hide-sm { display: none; }
+      .btn-primary { width: 100%; }
+      .felt-card { width: 44px; height: 64px; font-size: 1.05rem; }
+      .reel { height: 92px; font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="tarjaBar" class="tarja-bar">✚ USO ADULTO · VENDA SEM RECEITA · ANTÍDOTO OFICIAL CONTRA O RIVER DE 2,27% (1-OUTER) · 100% GRÁTIS</div>
+
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/anTILTote_256.png" alt="anTILTote logo">
+        <span class="wordmark"><span class="an">an</span><span class="tilt">TILT</span><span class="ote">ote</span><span class="ver-pill">v1.0</span></span>
+      </a>
+      <div class="nav-links">
+        <a id="navMural" class="btn btn-paper hide-sm" style="padding: 8px 12px; font-size: 0.83rem;" href="#mural">🔥 Mural da UTI</a>
+        <a id="navAtestado" class="btn btn-paper hide-sm" style="padding: 8px 12px; font-size: 0.83rem;" href="#atestado">🩺 Atestado</a>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button id="langPtBtn" class="lang-btn active" type="button" data-set-lang="pt">PT</button>
+          <button id="langEnBtn" class="lang-btn" type="button" data-set-lang="en">EN</button>
+        </div>
+        <a id="navDownloadLink" class="btn btn-primary" style="padding: 8px 14px; font-size: 0.84rem;" href="#download">⬇ Baixar Grátis</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div id="heroPill" class="rx-stamp-pill">🩺 PRONTO-SOCORRO ANTI-TILT · RODA EM QUALQUER WINDOWS 10/11 SEM INSTALAR NADA</div>
+      <h1 id="heroTitle"><span>an</span><span class="danger">TILT</span><span class="em">ote</span> — O antídoto grátis contra o river de <span class="danger">2,27%</span></h1>
+      <p id="heroLead" class="lead">
+        Aperte <strong>Alt+A</strong> no board (troca sem gap), <strong>Alt+Z</strong> nos balões de %, <strong>Alt+S</strong> pro <strong>🔒 Cofre do River</strong>, <strong>Alt+C</strong> pro <strong>Modo Combo</strong>, segure <strong>F9</strong> pra espiar e gere seu <span class="hand-note">Atestado de Papel</span> pro Zap!
+      </p>
+
+      <div class="hero-actions" id="download">
+        <a id="heroDownloadBtn" class="btn btn-primary" href="https://github.com/anTILTote/anTILTote/releases/latest/download/anTILTote_v1.0_Windows_Portable.zip">
+          ⬇ Baixar anTILTote v1.0 Grátis (Windows · 1 Clique)
+        </a>
+        <a id="heroMuralBtn" class="btn btn-paper" href="#mural">🔥 Ver &amp; Postar Bad Beats no Mural</a>
+      </div>
+
+      <!-- Interactive Live 6-Mode + Zica + Squeeze Stage -->
+      <div class="stage-wrapper" id="modos">
+        <div class="stage-topbar">
+          <div class="stage-title">
+            <span id="stageLabel">🧪 Clique e teste os 6 antídotos ao vivo:</span>
+            <span id="activeModeName" class="hand-note" style="font-size:0.95rem;">🫀 UTI · SOS River</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="testZicaBtn" class="btn btn-paper" style="padding: 6px 11px; font-size: 0.79rem;" type="button">
+              🧿 Carimbo Zica (Alt+Z)
+            </button>
+            <button id="testVaultBtn" class="btn btn-paper" style="padding: 6px 11px; font-size: 0.79rem; border-color:#475569; background:#F1F5F9; color:#0F172A;" type="button">
+              🔒 Cofre do River (Alt+S)
+            </button>
+            <button id="testSqueezeBtn" class="btn btn-paper" style="padding: 6px 11px; font-size: 0.79rem;" type="button">
+              🔥 Testar Squeeze 3x
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-screen">
+          <div class="stage-underneath" aria-hidden="true">
+            <div class="felt-card red">Q♦</div>
+            <div class="felt-card black">7♠</div>
+            <div class="felt-card black">2♠</div>
+            <div class="felt-card black">9♣</div>
+            <div class="felt-card red river-hit">7♥</div>
+          </div>
+          <div id="maskLayer" class="mask-layer"></div>
+          <div id="vaultStageLayer" style="position:absolute; inset:0; pointer-events:none; z-index:5;"></div>
+          <div id="zicaStageLayer" style="position:absolute; inset:0; pointer-events:none; z-index:7;"></div>
+        </div>
+
+        <div class="modes-grid" role="tablist" aria-label="Escolha o antídoto / Pick an antidote">
+          <button class="mode-card active" data-mode="uti" type="button">
+            <span class="top-badge">TOP</span>
+            <h3 id="mUtiTitle" style="padding-right: 36px;">🫀 UTI · SOS River</h3>
+            <p id="mUtiDesc">ECG ao vivo 82→215 BPM + tremor + linha reta + ⚡ AFASTA!</p>
+          </button>
+          <button class="mode-card" data-mode="raffle" type="button">
+            <h3 id="mRaffleTitle">🎰 Reza Forte</h3>
+            <p id="mRaffleDesc">Roleta Raffle Spin 60fps com os 9 símbolos da sorte travando!</p>
+          </button>
+          <button class="mode-card" data-mode="caution" type="button">
+            <h3 id="mCautionTitle">🚧 Censurado</h3>
+            <p id="mCautionDesc">Fita policial diagonal animada · Área de 1-Outer (2,27%).</p>
+          </button>
+          <button class="mode-card" data-mode="tantofaz" type="button">
+            <h3 id="mTantoTitle">🤡 TantoFaz</h3>
+            <p id="mTantoDesc">Frases anti-tilt hilárias rotativas (100% editáveis).</p>
+          </button>
+          <button class="mode-card" data-mode="zen" type="button">
+            <h3 id="mZenTitle">🧘 Capacete Zen</h3>
+            <p id="mZenDesc">Preto fosco minimalista (ou cor sólida) + barra timer 2px.</p>
+          </button>
+          <button class="mode-card" data-mode="foto" type="button">
+            <h3 id="mFotoTitle">🖼️ Foto / GIF</h3>
+            <p id="mFotoDesc">Arraste qualquer PNG/JPG/GIF do seu PC em 60fps.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MURAL DA UTI v2.1 -->
+    <section id="mural">
+      <h2 id="muralTitle" class="section-title">🔥 Mural da UTI — O Circo das Bad Beats</h2>
+      <p id="muralSub" class="section-sub">
+        Tomou uma fumo absurda? Cola direto o <strong>link de compartilhar do replayer</strong> — sem login, sem nick, sem enrolação — e deixa a galera votar no 🔥!
+      </p>
+
+      <div class="mural-card-shell">
+        <form id="muralForm" class="link-submit-bar">
+          <div class="link-submit-row">
+            <input id="inUrl" class="f-input" type="url" placeholder="🔗 Cole o link do replayer (gg.gl, pokerstarsreplayer, checkreplay, weaktight…)" required>
+            <button id="muralSubmitBtn" type="submit" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem; white-space: nowrap;">
+              🔥 Mandar pro Mural
+            </button>
+          </div>
+          <div id="muralFeedback" style="font-size:0.8rem; font-weight:700; color:#64748B; margin-top:7px;">
+            Aceita apenas links oficiais de replayer público (gg.gl, pokerstarsreplayer.com, checkreplay.com, weaktight.com…). Zero cadastro e zero texto livre.
+          </div>
+        </form>
+
+        <div class="mural-bar">
+          <div class="tab-row">
+            <button id="tabFires" class="tab-btn active" data-mural-tab="fires" type="button">🔥 Mais Votadas</button>
+            <button id="tabRecent" class="tab-btn" data-mural-tab="recent" type="button">🆕 Mais Recentes</button>
+          </div>
+          <span id="muralHint" style="font-size:0.78rem; color:#64748B; font-weight:700;">Clique no 🔥 pra votar (ou de novo pra desmarcar)</span>
+        </div>
+
+        <div id="muralContent"></div>
+      </div>
+    </section>
+
+    <!-- Paper Atestado Showcase -->
+    <section id="atestado">
+      <h2 id="atestadoTitle" class="section-title">🩺 Atestado de Papel em 1 Clique pro Zap / Discord / X</h2>
+      <p id="atestadoSub" class="section-sub">
+        Sai pronto em formato de receituário de UPA preenchido na caneta BIC azul, com <strong>10 receitas, CIDs, médicos e carimbos diferentes</strong> que alternam a cada clique — só dar <strong>Ctrl+V</strong> no grupo!
+      </p>
+      <div class="atestado-frame">
+        <img id="atestadoPreviewImg" src="assets/atestado-preview.png" alt="anTILTote v1.0 Paper Medical Card">
+      </div>
+    </section>
+
+    <!-- v1.1 Community Lab -->
+    <section id="sugerir" style="padding-top: 8px;">
+      <div class="stage-wrapper" style="text-align: center; border-style: dashed; border-color: #059669; background: #F5FBF8;">
+        <div id="labKicker" style="font-size: 0.78rem; font-weight: 900; color: #059669; letter-spacing: 0.05em; margin-bottom: 6px;">
+          🧪 LABORATÓRIO v1.1 · VOTADO PELA GALERA
+        </div>
+        <h2 id="labTitle" style="font-size: 1.35rem; font-weight: 900; color: #0F172A; margin-bottom: 6px;">
+          Qual deve ser o próximo Antídoto em 60fps?
+        </h2>
+        <p id="labSub" style="font-size: 0.9rem; color: #475569; max-width: 580px; margin: 0 auto 14px;">
+          Clique nos seus favoritos para somar +1 voto (clique de novo para desmarcar) ou mande uma ideia nova — os mais votados entram grátis na v1.1!
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-bottom: 10px;">
+          <button class="f-btn" data-idea="praia" data-base="38" type="button" aria-pressed="false">
+            <span id="ideaPraiaTxt">🌴 Praiano (Ondas + Água de Coco)</span>
+            <span class="cnt-pill"><span class="chk"></span><span class="cnt">38</span></span>
+          </button>
+          <button class="f-btn" data-idea="espacial" data-base="29" type="button" aria-pressed="false">
+            <span id="ideaEspacialTxt">🌌 Guerra nas Estrelas (Espacial)</span>
+            <span class="cnt-pill"><span class="chk"></span><span class="cnt">29</span></span>
+          </button>
+          <button class="f-btn" data-idea="esoterico" data-base="24" type="button" aria-pressed="false">
+            <span id="ideaEsotericoTxt">🔮 Relax Zen Esotérico (Meditação + Sino)</span>
+            <span class="cnt-pill"><span class="chk"></span><span class="cnt">24</span></span>
+          </button>
+        </div>
+
+        <div id="ideaFeedback" style="font-size:0.8rem; font-weight:700; color:#64748B; min-height:20px; margin-bottom:10px;"></div>
+
+        <a id="suggestThemeBtn"
+           class="btn btn-primary"
+           style="padding: 10px 18px; font-size: 0.88rem;"
+           href="https://github.com/anTILTote/anTILTote/issues/new?title=%5BSugest%C3%A3o+de+Ant%C3%ADdoto%5D+&body=Nome+do+modo%3A+%0AO+que+aparece+na+tela%3A+%0ASom%2Fclima+esperado%3A+"
+           target="_blank"
+           rel="noopener">
+          💡 Sugerir Novo Modo de Antídoto (GitHub)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footerCopy"><strong>anTILTote v1.0</strong> · Brinquedo recreativo gratuito e open-source (Licença MIT) · Roda nativo em qualquer Windows 10/11 64-bit sem plugins.</p>
+      <p id="footerContact" style="margin-top:6px; font-size:0.82rem;">✉️ Parcerias, sugestões ou contato: <a href="mailto:anTILTote@proton.me" style="color:#059669; font-weight:800;">anTILTote@proton.me</a></p>
+
+      <details class="trust-drawer" id="seguranca">
+        <summary id="trustSummary">🔒 Termos, Segurança, Código Aberto, SHA-256, VirusTotal &amp; Dica SmartScreen ▾</summary>
+        <div class="trust-body">
+          <p id="trustP1"><strong>• 100% Offline no Executável:</strong> o <code>anTILTote.exe</code> não abre conexões de rede, não envia telemetria, não faz OCR, não lê memória e não usa hooks globais — apenas posiciona máscaras visuais por cima da janela usando geometria padrão do Windows.</p>
+          <p id="trustP2"><strong>• Zero Instalação / Roda em PC simples:</strong> executável portátil único com motor gráfico nativo embutido (não precisa instalar Java, Python, Flash nem .NET).</p>
+          <p id="trustP3"><strong>• Dica do Windows SmartScreen:</strong> por ser um projeto open-source independente gratuito sem certificado pago, o Windows pode exibir <em>"O Windows protegeu o computador"</em> na 1ª abertura. Basta clicar em <strong>Mais informações → Executar assim mesmo</strong>.</p>
+          <div class="hash-mono"><strong>SHA-256 (anTILTote.exe v1.0):</strong> 5F4A35A8BF8A2D8DB6E446F98BA827311BCCB1FF50A29C9B9A3F6F7E4AD612D4</div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a id="footerSourceLink" href="https://github.com/anTILTote/anTILTote" target="_blank" rel="noopener" style="color:#059669; font-weight:800;">💻 Auditar Código Fonte no GitHub ↗</a>
+            <a id="vtBadgeLink" href="https://www.virustotal.com/gui/file/5F4A35A8BF8A2D8DB6E446F98BA827311BCCB1FF50A29C9B9A3F6F7E4AD612D4" target="_blank" rel="noopener" style="color:#1D4ED8; font-weight:800;">🧪 Ver Análise no VirusTotal ↗</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script>
+    // QUICK SETUP:
+    // 1) Official public GitHub repo & Release download source.
+    // 2) Optional: paste your Cloudflare Worker URL into MURAL_API_URL to sync the global D1 Wall & Lab votes!
+    const GITHUB_REPO = "anTILTote/anTILTote";
+    const RELEASE_ZIP_NAME = "anTILTote_v1.0_Windows_Portable.zip";
+    const VIRUSTOTAL_URL = "https://www.virustotal.com/gui/file/5F4A35A8BF8A2D8DB6E446F98BA827311BCCB1FF50A29C9B9A3F6F7E4AD612D4";
+    const MURAL_API_URL = "";
+
+    // === BILINGUAL I18N (PT-BR / EN) ===
+    const I18N = {
+      pt: {
+        htmlLang: "pt-BR",
+        pageTitle: "anTILTote v1.0 — O Antídoto Gratuito Contra o River de 2,27%",
+        tarjaBar: "✚ USO ADULTO · VENDA SEM RECEITA · ANTÍDOTO OFICIAL CONTRA O RIVER DE 2,27% (1-OUTER) · 100% GRÁTIS",
+        navMural: "🔥 Mural da UTI",
+        navAtestado: "🩺 Atestado",
+        navDownload: "⬇ Baixar Grátis",
+        heroPill: "🩺 PRONTO-SOCORRO ANTI-TILT · RODA EM QUALQUER WINDOWS 10/11 SEM INSTALAR NADA",
+        heroTitle: '<span>an</span><span class="danger">TILT</span><span class="em">ote</span> — O antídoto grátis contra o river de <span class="danger">2,27%</span>',
+        heroLead: 'Aperte <strong>Alt+A</strong> no board (troca sem gap), <strong>Alt+Z</strong> nos balões de %, <strong>Alt+S</strong> pro <strong>🔒 Cofre do River</strong>, <strong>Alt+C</strong> pro <strong>Modo Combo</strong>, segure <strong>F9</strong> pra espiar e gere seu <span class="hand-note">Atestado de Papel</span> pro Zap!',
+        heroDownload: "⬇ Baixar anTILTote v1.0 Grátis (Windows · 1 Clique)",
+        heroMural: "🔥 Ver &amp; Postar Bad Beats no Mural",
+        stageLabel: "🧪 Clique e teste os 6 antídotos ao vivo:",
+        testZica: "🧿 Carimbo Zica (Alt+Z)",
+        testVault: "🔒 Cofre do River (Alt+S)",
+        testSqueeze: "🔥 Testar Squeeze 3x",
+        vaultTitle: "COFRE DO RIVER",
+        vaultMemes: [
+          "SE O COFRE NÃO ABRIR, NÃO BATEU!",
+          "CARTA GIGANTE BLOQUEADA PELO EV",
+          "SÓ ABRE SE FOR PRA PAGAR",
+          "TRANCADO A 7 CHAVES CONTRA 2,27%",
+          "RESPIRA… O 1-OUTER TÁ PRESO AQUI"
+        ],
+        mUtiTitle: "🫀 UTI · SOS River",
+        mUtiDesc: "ECG ao vivo 82→215 BPM + tremor + linha reta + ⚡ AFASTA!",
+        mRaffleTitle: "🎰 Reza Forte",
+        mRaffleDesc: "Roleta Raffle Spin 60fps com os 9 símbolos da sorte travando!",
+        mCautionTitle: "🚧 Censurado",
+        mCautionDesc: "Fita policial diagonal animada · Área de 1-Outer (2,27%).",
+        mTantoTitle: "🤡 TantoFaz",
+        mTantoDesc: "Frases anti-tilt hilárias rotativas (100% editáveis).",
+        mZenTitle: "🧘 Capacete Zen",
+        mZenDesc: "Preto fosco minimalista (ou cor sólida) + barra timer 2px.",
+        mFotoTitle: "🖼️ Foto / GIF",
+        mFotoDesc: "Arraste qualquer PNG/JPG/GIF do seu PC em 60fps.",
+        muralTitle: "🔥 Mural da UTI — O Circo das Bad Beats",
+        muralSub: 'Tomou uma fumo absurda? Cola direto o <strong>link de compartilhar do replayer</strong> — sem login, sem nick, sem enrolação — e deixa a galera votar no 🔥!',
+        urlPlaceholder: "🔗 Cole o link do replayer (gg.gl, pokerstarsreplayer, checkreplay, weaktight…)",
+        muralSubmit: "🔥 Mandar pro Mural",
+        muralDefaultFb: "Aceita apenas links oficiais de replayer público (gg.gl, pokerstarsreplayer.com, checkreplay.com, weaktight.com…). Zero cadastro e zero texto livre.",
+        tabFires: "🔥 Mais Votadas",
+        tabRecent: "🆕 Mais Recentes",
+        muralHint: "Clique no 🔥 pra votar (ou de novo pra desmarcar)",
+        watchReplayer: "▶ Assistir Replayer ↗",
+        errBadUrl: "⚠️ Cole um link oficial de replayer público (gg.gl, pokerstarsreplayer.com, checkreplay.com ou weaktight.com).",
+        errOffline: "⚠️ Sem conexão com o servidor do Mural.",
+        okDup: lbl => `🔥 Essa mão já estava no Mural — somamos +1 🔥 em ${lbl}!`,
+        okPosted: lbl => `✅ ${lbl} publicado no Mural!`,
+        atestadoTitle: "🩺 Atestado de Papel em 1 Clique pro Zap / Discord / X",
+        atestadoSub: 'Sai pronto em formato de receituário de UPA preenchido na caneta BIC azul, com <strong>10 receitas, CIDs, médicos e carimbos diferentes</strong> que alternam a cada clique — só dar <strong>Ctrl+V</strong> no grupo!',
+        atestadoImg: "assets/atestado-preview.png",
+        labKicker: "🧪 LABORATÓRIO v1.1 · VOTADO PELA GALERA",
+        labTitle: "Qual deve ser o próximo Antídoto em 60fps?",
+        labSub: "Clique nos seus favoritos para somar +1 voto (clique de novo para desmarcar) ou mande uma ideia nova — os mais votados entram grátis na v1.1!",
+        ideaPraia: "🌴 Praiano (Ondas + Água de Coco)",
+        ideaEspacial: "🌌 Guerra nas Estrelas (Espacial)",
+        ideaEsoterico: "🔮 Relax Zen Esotérico (Meditação + Sino)",
+        ideaVoted: "✅ +1 voto computado! (Clique de novo no botão para desmarcar.)",
+        ideaUnvoted: "↩️ Voto desmarcado.",
+        suggestBtn: "💡 Sugerir Novo Modo de Antídoto (GitHub)",
+        issueQuery: "title=%5BSugest%C3%A3o+de+Ant%C3%ADdoto%5D+&body=Nome+do+modo%3A+%0AO+que+aparece+na+tela%3A+%0ASom%2Fclima+esperado%3A+",
+        footerCopy: "<strong>anTILTote v1.0</strong> · Brinquedo recreativo gratuito e open-source (Licença MIT) · Roda nativo em qualquer Windows 10/11 64-bit sem plugins.",
+        footerContact: '✉️ Parcerias, sugestões ou contato: <a href="mailto:anTILTote@proton.me" style="color:#059669; font-weight:800;">anTILTote@proton.me</a>',
+        trustSummary: "🔒 Termos, Segurança, Código Aberto, SHA-256, VirusTotal &amp; Dica SmartScreen ▾",
+        trustP1: "<strong>• 100% Offline no Executável:</strong> o <code>anTILTote.exe</code> não abre conexões de rede, não envia telemetria, não faz OCR, não lê memória e não usa hooks globais — apenas posiciona máscaras visuais por cima da janela usando geometria padrão do Windows.",
+        trustP2: "<strong>• Zero Instalação / Roda em PC simples:</strong> executável portátil único com motor gráfico nativo embutido (não precisa instalar Java, Python, Flash nem .NET).",
+        trustP3: '<strong>• Dica do Windows SmartScreen:</strong> por ser um projeto open-source independente gratuito sem certificado pago, o Windows pode exibir <em>"O Windows protegeu o computador"</em> na 1ª abertura. Basta clicar em <strong>Mais informações → Executar assim mesmo</strong>.',
+        sourceLink: "💻 Auditar Código Fonte no GitHub ↗",
+        vtLink: "🧪 Ver Análise no VirusTotal ↗",
+        stageUtiName: "🫀 UTI · SOS River (ECG 60fps)",
+        stageRaffleName: "🎰 Reza Forte (Roleta Raffle Spin 60fps)",
+        stageCautionName: "🚧 Censurado pelo EV",
+        stageTantoName: "🤡 Modo TantoFaz (Anti-Tilt)",
+        stageZenName: "🧘 Capacete Zen (Minimalista + Barra 2px)",
+        stageFotoName: "🖼️ Foto / GIF Local (60fps Offline)",
+        utiStages: [
+          { bpm: "♥ 94 BPM", c: "#34D399", lead: "● UTI · ECG LEAD II", txt: "MONITORANDO EV · SINAIS ESTÁVEIS", dur: "2.2s", shake: false },
+          { bpm: "♥ 152 BPM", c: "#F59E0B", lead: "● UTI · ALERTA TURN", txt: "⚠️ TAQUICARDIA DE TURN · SEGURA O MOUSE!", dur: "1.4s", shake: false },
+          { bpm: "♥ 214 BPM", c: "#EF4444", lead: "● UTI · SOS RIVER", txt: "🚨 SOS RIVER · 2,27% (1 OUT) DETECTADO!", dur: "0.9s", shake: true },
+          { bpm: "⚡ AFASTA!", c: "#6EE7B7", lead: "● DESFIBRILADOR", txt: "⚡ AFASTA! ABRINDO O RIVER!", dur: "1.8s", shake: false }
+        ],
+        cautionText: "⚠️ ÁREA DE 1-OUTER (2,27%) — NÃO OLHE ⚠️",
+        tantoPhrases: ["Só 2,27% no river (1 out)... confia", "Relaxa, era 80/20", "O 1-outer já bateu, nem olha", "Respira, o river é só um construto social", "Não dói se você não olhar"],
+        zenText: "Silêncio absoluto · barra neon de 2px correndo na base",
+        fotoTitle: "Qualquer PNG, JPG ou GIF animado do seu PC!",
+        fotoSub: "Basta clicar no card ou arrastar o arquivo direto pra dentro do anTILTote.",
+        zicaStamps: [
+          { icon: "🧿", txt: "ZICADO!", sub: "SEM OUTS AQUI", bg: "#EFF6FF", bd: "#1D4ED8", fg: "#1E3A8A" },
+          { icon: "🧂", txt: "SAL GROSSO!", sub: "XÔ 2,27%", bg: "#FAF7EC", bd: "#059669", fg: "#065F46" },
+          { icon: "🚫", txt: "0% DE CHANCE", sub: "CARIMBADO", bg: "#FEF2F2", bd: "#DC2626", fg: "#991B1B" },
+          { icon: "🧄", txt: "XÔ 1-OUTER!", sub: "BLOQUEADO", bg: "#FFFBEB", bd: "#D97706", fg: "#92400E" },
+          { icon: "🙏", txt: "VAMOOO!!", sub: "SEGURA ESSA", bg: "#ECFDF5", bd: "#059669", fg: "#047857" }
+        ]
+      },
+      en: {
+        htmlLang: "en",
+        pageTitle: "anTILTote v1.0 — The Free Antidote Against the 2.27% River",
+        tarjaBar: "✚ OVER-THE-COUNTER · NO PRESCRIPTION NEEDED · OFFICIAL ANTIDOTE AGAINST THE 2.27% (1-OUTER) RIVER · 100% FREE",
+        navMural: "🔥 ICU Bad Beat Wall",
+        navAtestado: "🩺 Medical Card",
+        navDownload: "⬇ Free Download",
+        heroPill: "🩺 ANTI-TILT ER · RUNS NATIVELY ON ANY WINDOWS 10/11 PC WITH ZERO PLUGINS",
+        heroTitle: '<span>an</span><span class="danger">TILT</span><span class="em">ote</span> — The free antidote against the <span class="danger">2.27%</span> river',
+        heroLead: 'Hit <strong>Alt+A</strong> on the board (zero-gap), <strong>Alt+Z</strong> on % bubbles, <strong>Alt+S</strong> for the <strong>🔒 River Vault</strong>, <strong>Alt+C</strong> for <strong>Combo Mode</strong>, hold <strong>F9</strong> to peek, and print your <span class="hand-note">Paper Medical Card</span>!',
+        heroDownload: "⬇ Download anTILTote v1.0 Free (Windows · 1-Click)",
+        heroMural: "🔥 Browse &amp; Post Bad Beats on the Wall",
+        stageLabel: "🧪 Click to test all 6 antidotes live:",
+        testZica: "🧿 Jinx Stamp (Alt+Z)",
+        testVault: "🔒 River Vault (Alt+S)",
+        testSqueeze: "🔥 Test 3-Stage Squeeze",
+        vaultTitle: "RIVER VAULT",
+        vaultMemes: [
+          "IF THE VAULT STAYS SHUT, IT MISSED!",
+          "GIANT SLOW-ROLL LOCKED BY EV",
+          "OPENS ONLY WHEN WE HOLD",
+          "SEALED TIGHT AGAINST THE 2.27%",
+          "BREATHE… THE 1-OUTER IS TRAPPED"
+        ],
+        mUtiTitle: "🫀 River ICU",
+        mUtiDesc: "Live 82→215 BPM ECG + micro-tremor + flatline + ⚡ CLEAR!",
+        mRaffleTitle: "🎰 Lucky Spin",
+        mRaffleDesc: "60fps 5-reel Raffle Spin locking all 9 lucky charms!",
+        mCautionTitle: "🚧 EV Hazard",
+        mCautionDesc: "Animated diagonal police tape · 1-Outer Zone (2.27%).",
+        mTantoTitle: "🤡 Whatever",
+        mTantoDesc: "Rotating anti-tilt comedy quotes (100% editable).",
+        mZenTitle: "🧘 Zen Helmet",
+        mZenDesc: "Minimal matte obsidian (or custom color) + 2px neon bar.",
+        mFotoTitle: "🖼️ Photo / GIF",
+        mFotoDesc: "Drag & drop any local PNG/JPG/GIF in 60fps offline.",
+        muralTitle: "🔥 ICU Wall — The Bad Beat Circus",
+        muralSub: 'Got hit by a brutal 1-outer? Paste your <strong>public hand-replayer link</strong> — no login, no username, zero friction — and let everyone drop 🔥!',
+        urlPlaceholder: "🔗 Paste public replayer link (gg.gl, pokerstarsreplayer, checkreplay, weaktight…)",
+        muralSubmit: "🔥 Post to Wall",
+        muralDefaultFb: "Whitelists official public hand-replayer links only (gg.gl, pokerstarsreplayer.com, checkreplay.com, weaktight.com…). Zero accounts & zero free-text spam.",
+        tabFires: "🔥 Top Voted",
+        tabRecent: "🆕 Latest",
+        muralHint: "Click 🔥 to vote (click again to unvote)",
+        watchReplayer: "▶ Watch Replayer ↗",
+        errBadUrl: "⚠️ Paste an official public replayer link (gg.gl, pokerstarsreplayer.com, checkreplay.com, or weaktight.com).",
+        errOffline: "⚠️ Could not reach the Wall server.",
+        okDup: lbl => `🔥 That hand is already on the Wall — added +1 🔥 to ${lbl}!`,
+        okPosted: lbl => `✅ ${lbl} posted to the ICU Wall!`,
+        atestadoTitle: "🩺 1-Click Paper Medical Clearance Card for Discord / X / Chat",
+        atestadoSub: 'Generated like a hastily scribbled ER notepad in blue BIC ink, rotating across <strong>10 different funny diagnoses, ICD-10 codes, doctors &amp; rubber stamps</strong> — just hit <strong>Ctrl+V</strong> in your poker group!',
+        atestadoImg: "assets/atestado-preview-en.png",
+        labKicker: "🧪 v1.1 COMMUNITY LAB · VOTED BY PLAYERS",
+        labTitle: "Which 60fps Antidote should we build next?",
+        labSub: "Click your favorites to add +1 vote (click again to toggle off) or pitch a wild idea — top picks ship free in v1.1!",
+        ideaPraia: "🌴 Beach Mode (Waves + Coconut Water)",
+        ideaEspacial: "🌌 Star Wars / Hyperspace Laser",
+        ideaEsoterico: "🔮 Zen Esoteric (Meditation + Tibetan Bell)",
+        ideaVoted: "✅ +1 vote counted! (Click the button again to unvote.)",
+        ideaUnvoted: "↩️ Vote removed.",
+        suggestBtn: "💡 Suggest a New Antidote Mode (GitHub)",
+        issueQuery: "title=%5BAntidote+Mode+Idea%5D+&body=Mode+name%3A+%0AWhat+shows+on+screen%3A+%0ASound%2Fvibe+idea%3A+",
+        footerCopy: "<strong>anTILTote v1.0</strong> · Free &amp; open-source recreational toy (MIT License) · Runs natively on any 64-bit Windows 10/11 PC with zero plugins.",
+        footerContact: '✉️ Partnerships, ideas or contact: <a href="mailto:anTILTote@proton.me" style="color:#059669; font-weight:800;">anTILTote@proton.me</a>',
+        trustSummary: "🔒 Terms, Security, Open Source, SHA-256, VirusTotal &amp; SmartScreen Tip ▾",
+        trustP1: "<strong>• 100% Offline Executable:</strong> <code>anTILTote.exe</code> opens zero network sockets, sends zero telemetry, does zero OCR, reads zero memory, and installs zero global hooks — it strictly positions visual overlays using standard Windows geometry.",
+        trustP2: "<strong>• Zero Install / Runs on Modest PCs:</strong> single portable self-contained executable with native GPU/software fallback (no Java, Python, Flash, or .NET download required).",
+        trustP3: '<strong>• Windows SmartScreen Note:</strong> as a free indie open-source tool without a paid code-signing certificate, Windows may show <em>"Windows protected your PC"</em> on first launch. Click <strong>More info → Run anyway</strong>.',
+        sourceLink: "💻 Audit Source Code on GitHub ↗",
+        vtLink: "🧪 View VirusTotal Scan ↗",
+        stageUtiName: "🫀 River ICU (60fps ECG)",
+        stageRaffleName: "🎰 Lucky Spin (60fps Raffle)",
+        stageCautionName: "🚧 EV Hazard Tape",
+        stageTantoName: "🤡 Whatever Mode (Anti-Tilt)",
+        stageZenName: "🧘 Zen Helmet (Minimal + 2px Bar)",
+        stageFotoName: "🖼️ Local Photo / GIF (60fps Offline)",
+        utiStages: [
+          { bpm: "♥ 94 BPM", c: "#34D399", lead: "● ICU · ECG LEAD II", txt: "MONITORING EV · VITALS STABLE", dur: "2.2s", shake: false },
+          { bpm: "♥ 152 BPM", c: "#F59E0B", lead: "● ICU · TURN ALERT", txt: "⚠️ TURN TACHYCARDIA · HOLD YOUR MOUSE!", dur: "1.4s", shake: false },
+          { bpm: "♥ 214 BPM", c: "#EF4444", lead: "● ICU · SOS RIVER", txt: "🚨 SOS RIVER · 2.27% (1-OUTER) DETECTED!", dur: "0.9s", shake: true },
+          { bpm: "⚡ CLEAR!", c: "#6EE7B7", lead: "● DEFIBRILLATOR", txt: "⚡ CLEAR! REVEALING THE RIVER!", dur: "1.8s", shake: false }
+        ],
+        cautionText: "⚠️ 1-OUTER HAZARD (2.27%) — DO NOT LOOK ⚠️",
+        tantoPhrases: ["Only 2.27% on the river (1 out)... trust me", "Relax, you were an 80/20 favorite", "The 1-outer already landed, don't look", "Breathe, the river is just a social construct", "It can't hurt you if you don't look"],
+        zenText: "Absolute silence · 2px neon timer bar sweeping along the bottom",
+        fotoTitle: "Any local PNG, JPG or animated GIF from your PC!",
+        fotoSub: "Just click the card or drop your file straight into anTILTote.",
+        zicaStamps: [
+          { icon: "🧿", txt: "JINXED!", sub: "ZERO OUTS HERE", bg: "#EFF6FF", bd: "#1D4ED8", fg: "#1E3A8A" },
+          { icon: "🧂", txt: "SALT SHIELD!", sub: "NO 2.27% TODAY", bg: "#FAF7EC", bd: "#059669", fg: "#065F46" },
+          { icon: "🚫", txt: "0% EQUITY", sub: "STAMPED SHUT", bg: "#FEF2F2", bd: "#DC2626", fg: "#991B1B" },
+          { icon: "🧄", txt: "NO 1-OUTER!", sub: "BLOCKED", bg: "#FFFBEB", bd: "#D97706", fg: "#92400E" },
+          { icon: "🙏", txt: "HOLD IT!!", sub: "ONE TIME!", bg: "#ECFDF5", bd: "#059669", fg: "#047857" }
+        ]
+      }
+    };
+
+    function detectInitialLang() {
+      const param = new URLSearchParams(location.search).get("lang");
+      if (param === "en" || param === "pt") return param;
+      const saved = localStorage.getItem("antiltote_site_lang");
+      if (saved === "en" || saved === "pt") return saved;
+      return (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+    }
+
+    let currentLang = detectInitialLang();
+    let currentMode = "uti";
+
+    function wireExternalLinks() {
+      const t = I18N[currentLang];
+      const baseRepo = `https://github.com/${GITHUB_REPO}`;
+      const dlUrl = `${baseRepo}/releases/latest/download/${RELEASE_ZIP_NAME}`;
+      document.getElementById("heroDownloadBtn").href = dlUrl;
+      document.getElementById("navDownloadLink").href = dlUrl;
+      document.getElementById("footerSourceLink").href = baseRepo;
+      document.getElementById("suggestThemeBtn").href = `${baseRepo}/issues/new?${t.issueQuery}`;
+      document.getElementById("vtBadgeLink").href = VIRUSTOTAL_URL;
+    }
+
+    function applySiteLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "pt";
+      localStorage.setItem("antiltote_site_lang", currentLang);
+      const t = I18N[currentLang];
+
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      document.getElementById("langPtBtn").classList.toggle("active", currentLang === "pt");
+      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+
+      document.getElementById("tarjaBar").textContent = t.tarjaBar;
+      document.getElementById("navMural").textContent = t.navMural;
+      document.getElementById("navAtestado").textContent = t.navAtestado;
+      document.getElementById("navDownloadLink").textContent = t.navDownload;
+      document.getElementById("heroPill").textContent = t.heroPill;
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroLead").innerHTML = t.heroLead;
+      document.getElementById("heroDownloadBtn").textContent = t.heroDownload;
+      document.getElementById("heroMuralBtn").innerHTML = t.heroMural;
+      document.getElementById("stageLabel").textContent = t.stageLabel;
+      document.getElementById("testZicaBtn").textContent = t.testZica;
+      document.getElementById("testVaultBtn").textContent = t.testVault;
+      document.getElementById("testSqueezeBtn").textContent = t.testSqueeze;
+
+      document.getElementById("mUtiTitle").textContent = t.mUtiTitle;
+      document.getElementById("mUtiDesc").textContent = t.mUtiDesc;
+      document.getElementById("mRaffleTitle").textContent = t.mRaffleTitle;
+      document.getElementById("mRaffleDesc").textContent = t.mRaffleDesc;
+      document.getElementById("mCautionTitle").textContent = t.mCautionTitle;
+      document.getElementById("mCautionDesc").textContent = t.mCautionDesc;
+      document.getElementById("mTantoTitle").textContent = t.mTantoTitle;
+      document.getElementById("mTantoDesc").textContent = t.mTantoDesc;
+      document.getElementById("mZenTitle").textContent = t.mZenTitle;
+      document.getElementById("mZenDesc").textContent = t.mZenDesc;
+      document.getElementById("mFotoTitle").textContent = t.mFotoTitle;
+      document.getElementById("mFotoDesc").textContent = t.mFotoDesc;
+
+      document.getElementById("muralTitle").textContent = t.muralTitle;
+      document.getElementById("muralSub").innerHTML = t.muralSub;
+      document.getElementById("inUrl").placeholder = t.urlPlaceholder;
+      document.getElementById("muralSubmitBtn").textContent = t.muralSubmit;
+      document.getElementById("muralFeedback").style.color = "#64748B";
+      document.getElementById("muralFeedback").textContent = t.muralDefaultFb;
+      document.getElementById("tabFires").textContent = t.tabFires;
+      document.getElementById("tabRecent").textContent = t.tabRecent;
+      document.getElementById("muralHint").textContent = t.muralHint;
+
+      document.getElementById("atestadoTitle").textContent = t.atestadoTitle;
+      document.getElementById("atestadoSub").innerHTML = t.atestadoSub;
+      document.getElementById("atestadoPreviewImg").src = t.atestadoImg;
+
+      document.getElementById("labKicker").textContent = t.labKicker;
+      document.getElementById("labTitle").textContent = t.labTitle;
+      document.getElementById("labSub").textContent = t.labSub;
+      document.getElementById("ideaPraiaTxt").textContent = t.ideaPraia;
+      document.getElementById("ideaEspacialTxt").textContent = t.ideaEspacial;
+      document.getElementById("ideaEsotericoTxt").textContent = t.ideaEsoterico;
+      document.getElementById("suggestThemeBtn").textContent = t.suggestBtn;
+      document.getElementById("ideaFeedback").textContent = "";
+
+      document.getElementById("footerCopy").innerHTML = t.footerCopy;
+      document.getElementById("footerContact").innerHTML = t.footerContact;
+      document.getElementById("trustSummary").innerHTML = t.trustSummary;
+      document.getElementById("trustP1").innerHTML = t.trustP1;
+      document.getElementById("trustP2").innerHTML = t.trustP2;
+      document.getElementById("trustP3").innerHTML = t.trustP3;
+      document.getElementById("footerSourceLink").textContent = t.sourceLink;
+      document.getElementById("vtBadgeLink").textContent = t.vtLink;
+
+      wireExternalLinks();
+      renderMode(currentMode);
+      renderMural();
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => applySiteLanguage(btn.dataset.setLang));
+    });
+
+    // === INTERACTIVE 6-MODE LIVE PREVIEW STAGE ===
+    const maskLayer = document.getElementById("maskLayer");
+    const modeNameEl = document.getElementById("activeModeName");
+    let activeTimers = [];
+
+    function clearStageTimers() {
+      activeTimers.forEach(id => clearInterval(id));
+      activeTimers.forEach(id => clearTimeout(id));
+      activeTimers = [];
+      maskLayer.classList.remove("shake");
+      maskLayer.style.clipPath = "inset(0 0 0 0)";
+    }
+
+    function renderMode(mode) {
+      currentMode = mode;
+      clearStageTimers();
+      const t = I18N[currentLang];
+
+      if (mode === "uti") {
+        modeNameEl.textContent = t.stageUtiName;
+        const stages = t.utiStages;
+        maskLayer.innerHTML = `
+          <div class="preview-uti">
+            <div class="uti-row">
+              <span id="pLead" style="color:#34D399;">${stages[0].lead}</span>
+              <span id="pBpm" class="uti-bpm">${stages[0].bpm}</span>
+            </div>
+            <svg class="ecg-svg" viewBox="0 0 680 74" preserveAspectRatio="none">
+              <path id="pEcg" class="ecg-line" d="M0,44 L65,44 L80,36 L94,44 L112,44 L120,52 L130,10 L141,64 L152,44 L178,44 L196,34 L214,44 L285,44 L300,36 L314,44 L332,44 L340,52 L350,10 L361,64 L372,44 L398,44 L416,34 L434,44 L505,44 L520,36 L534,44 L552,44 L560,52 L570,10 L581,64 L592,44 L618,44 L636,34 L654,44 L680,44"/>
+            </svg>
+            <div id="pStatus" class="uti-banner">${stages[0].txt}</div>
+          </div>`;
+        let i = 0;
+        activeTimers.push(setInterval(() => {
+          i = (i + 1) % stages.length;
+          const s = stages[i];
+          const bpm = document.getElementById("pBpm");
+          if (!bpm) return;
+          bpm.textContent = s.bpm; bpm.style.color = s.c;
+          document.getElementById("pLead").textContent = s.lead;
+          document.getElementById("pLead").style.color = s.c;
+          document.getElementById("pStatus").textContent = s.txt;
+          document.getElementById("pStatus").style.borderColor = s.c;
+          document.getElementById("pEcg").style.stroke = s.c;
+          document.getElementById("pEcg").style.animationDuration = s.dur;
+          maskLayer.classList.toggle("shake", s.shake);
+        }, 2100));
+      } else if (mode === "raffle") {
+        modeNameEl.textContent = t.stageRaffleName;
+        const pool = ["🍀", "🧲", "招", "🐇", "7", "♦", "★", "♥", "$"];
+        maskLayer.innerHTML = `<div class="preview-raffle">${[0,1,2,3,4].map(n => `<div class="reel" id="reel${n}">🍀</div>`).join("")}</div>`;
+        let locked = 0;
+        const spin = () => {
+          locked = 0;
+          for (let n = 0; n < 5; n++) document.getElementById(`reel${n}`)?.classList.remove("pop");
+          for (let n = 0; n < 5; n++) {
+            activeTimers.push(setTimeout(() => {
+              locked = n + 1;
+              const el = document.getElementById(`reel${n}`);
+              if (el) { el.textContent = "🍀"; el.classList.add("pop"); }
+            }, 650 + n * 420));
+          }
+        };
+        spin();
+        activeTimers.push(setInterval(() => {
+          for (let n = locked; n < 5; n++) {
+            const el = document.getElementById(`reel${n}`);
+            if (el) el.textContent = pool[Math.floor(Math.random() * pool.length)];
+          }
+        }, 65));
+        activeTimers.push(setInterval(spin, 4200));
+      } else if (mode === "caution") {
+        modeNameEl.textContent = t.stageCautionName;
+        maskLayer.innerHTML = `<div class="preview-caution"><div class="caution-plate">${t.cautionText}</div></div>`;
+      } else if (mode === "tantofaz") {
+        modeNameEl.textContent = t.stageTantoName;
+        const frases = t.tantoPhrases;
+        maskLayer.innerHTML = `<div class="preview-tantofaz" id="tfText">${frases[0]}</div>`;
+        let fi = 0;
+        activeTimers.push(setInterval(() => { fi = (fi + 1) % frases.length; const el = document.getElementById("tfText"); if (el) el.textContent = frases[fi]; }, 2000));
+      } else if (mode === "zen") {
+        modeNameEl.textContent = t.stageZenName;
+        maskLayer.innerHTML = `<div class="preview-zen"><span>${t.zenText}</span><div class="zen-bar"></div></div>`;
+      } else if (mode === "foto") {
+        modeNameEl.textContent = t.stageFotoName;
+        maskLayer.innerHTML = `<div class="preview-foto"><div style="font-size:2.4rem;">🖼️✨</div><div style="font-weight:900; font-size:1.05rem;">${t.fotoTitle}</div><div style="font-size:0.84rem; color:#94A3B8;">${t.fotoSub}</div></div>`;
+      }
+    }
+
+    document.querySelectorAll(".mode-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-card").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMode(btn.dataset.mode);
+      });
+    });
+
+    document.getElementById("testSqueezeBtn").addEventListener("click", () => {
+      maskLayer.style.clipPath = "inset(0 0 0 60%)";
+      setTimeout(() => { maskLayer.style.clipPath = "inset(0 0 0 80%)"; maskLayer.classList.add("shake"); }, 700);
+      setTimeout(() => { maskLayer.classList.remove("shake"); maskLayer.style.clipPath = "inset(0 0 0 100%)"; }, 1600);
+      setTimeout(() => { maskLayer.style.clipPath = "inset(0 0 0 0)"; }, 3300);
+    });
+
+    (function wireZicaDemo() {
+      const layer = document.getElementById("zicaStageLayer");
+      const symbols = ["★", "♣", "✕", "▲", "♥"];
+      let zi = 0;
+      let zSign = 1;
+      document.getElementById("testZicaBtn").addEventListener("click", () => {
+        const stamps = I18N[currentLang].zicaStamps;
+        const idx = zi++;
+        const s = stamps[idx % stamps.length];
+        const sym = symbols[idx % symbols.length];
+        const el = document.createElement("div");
+        const left = 10 + Math.random() * 52;
+        const top = 16 + Math.random() * 44;
+        zSign = -zSign;
+        const deg = (zSign * (5.5 + Math.random() * 9.5)).toFixed(1);
+        el.style.cssText = `position:absolute; left:${left}%; top:${top}%; transform:rotate(${deg}deg) scale(0.82); background:${s.bg}; border:2.4px solid ${s.bd}; color:${s.fg}; border-radius:11px; padding:4px; font-weight:900; box-shadow:0 8px 20px rgba(0,0,0,0.42); transition:transform 0.16s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease; white-space:nowrap;`;
+        el.innerHTML = `<div style="border:1.2px solid ${s.bd}88; border-radius:7px; padding:4px 9px; display:flex; align-items:center; gap:7px;"><span style="width:24px; height:24px; border-radius:50%; background:${s.bd}; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; flex:none;">${sym}</span><div style="text-align:center;"><div style="font-size:0.82rem; line-height:1.08;">${s.txt}</div><div style="font-size:0.58rem; color:#1E293B; letter-spacing:0.02em;">${s.sub}</div></div></div>`;
+        layer.appendChild(el);
+        requestAnimationFrame(() => { el.style.transform = `rotate(${deg}deg) scale(1)`; });
+        setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 260); }, 3200);
+      });
+    })();
+
+    (function wireRiverVaultDemo() {
+      const layer = document.getElementById("vaultStageLayer");
+      let vi = 0;
+      let hideTimer = null;
+
+      function closeVault() {
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        const cur = layer.querySelector(".vault-overlay");
+        if (!cur) return;
+        cur.classList.remove("show");
+        setTimeout(() => cur.remove(), 210);
+      }
+
+      document.getElementById("testVaultBtn").addEventListener("click", () => {
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        layer.innerHTML = "";
+
+        const t = I18N[currentLang];
+        const meme = t.vaultMemes[vi++ % t.vaultMemes.length];
+        const vault = document.createElement("div");
+        vault.className = "vault-overlay";
+        vault.title = currentLang === "en" ? "Click to close vault" : "Clique para fechar o cofre";
+        vault.innerHTML = `
+          <span class="vault-rivet tl"></span>
+          <span class="vault-rivet tr"></span>
+          <span class="vault-rivet bl"></span>
+          <span class="vault-rivet br"></span>
+          <div class="vault-inner">
+            <div class="vault-top"><span class="vault-led"></span><span>${t.vaultTitle}</span></div>
+            <svg class="vault-wheel-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="43" fill="#1E293B" stroke="#CBD5E1" stroke-width="6"/>
+              <circle cx="50" cy="50" r="34" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <rect x="9" y="46.5" width="82" height="7" rx="3" fill="#94A3B8"/>
+              <rect x="46.5" y="9" width="7" height="82" rx="3" fill="#94A3B8"/>
+              <rect x="11" y="47" width="78" height="6" rx="3" fill="#64748B" transform="rotate(45 50 50)"/>
+              <rect x="11" y="47" width="78" height="6" rx="3" fill="#64748B" transform="rotate(-45 50 50)"/>
+              <circle cx="50" cy="50" r="14" fill="#0F172A" stroke="#34D399" stroke-width="2.6"/>
+              <circle cx="50" cy="50" r="4.8" fill="#34D399"/>
+            </svg>
+            <div class="vault-meme">${meme}</div>
+          </div>`;
+        vault.addEventListener("click", closeVault);
+        layer.appendChild(vault);
+        requestAnimationFrame(() => vault.classList.add("show"));
+        hideTimer = setTimeout(closeVault, 3900);
+      });
+    })();
+
+    // === MURAL DA UTI v2.1: 1-Field Official Public Replayer Links (Zero Free-Text) ===
+    const ALLOWED_URL_RULES = [
+      { host: "gg.gl", rx: /^https:\/\/gg\.gl\/([A-Za-z0-9_-]{3,16})$/i, label: m => `gg.gl/${m[1]}` },
+      { host: "pokerstarsreplayer.com", rx: /^https:\/\/(?:www\.)?pokerstarsreplayer\.com\/hands\/([A-Za-z0-9_-]{4,32})$/i, label: m => `pokerstarsreplayer.com/hands/${m[1]}` },
+      { host: "checkreplay.com", rx: /^https:\/\/(?:www\.)?checkreplay\.com\/hands\/([A-Za-z0-9_-]{4,32})$/i, label: m => `checkreplay.com/hands/${m[1]}` },
+      { host: "weaktight.com", rx: /^https:\/\/(?:www\.)?weaktight\.com\/h\/([A-Za-z0-9_-]{4,32})$/i, label: m => `weaktight.com/h/${m[1]}` },
+      { host: "handconverter.com", rx: /^https:\/\/(?:www\.)?handconverter\.com\/hands\/([0-9]{4,14})$/i, label: m => `handconverter.com/#${m[1]}` },
+      { host: "wpn-replayer", rx: /^https:\/\/(?:play|www)\.(americascardroom\.eu|acrpoker\.eu|yapoker\.com|blackchippoker\.eu)\/online-poker-hand-replayer\/poker\/([A-Za-z0-9_-]{4,32})\.html(?:\?hhtoken=[A-Za-z0-9_%-]{6,128})?$/i, label: m => `${m[1].toLowerCase()}/#${m[2]}` },
+      { host: "pokerhandreplays.com", rx: /^https:\/\/(?:www\.)?pokerhandreplays\.com\/view\.php\/id\/([0-9]{4,14})$/i, label: m => `pokerhandreplays.com/#${m[1]}` }
+    ];
+
+    function parseReplayerUrl(raw) {
+      const trimmed = String(raw || "").trim();
+      for (const r of ALLOWED_URL_RULES) {
+        const m = trimmed.match(r.rx);
+        if (m) return { replayerUrl: trimmed, sourceHost: r.host, shortLabel: r.label(m) };
+      }
+      return null;
+    }
+
+    const SEED_HANDS = [
+      { id: 1, replayerUrl: "https://gg.gl/v7axv", sourceHost: "gg.gl", shortLabel: "gg.gl/v7axv", fires: 34 },
+      { id: 2, replayerUrl: "https://www.pokerstarsreplayer.com/hands/2d53618e51", sourceHost: "pokerstarsreplayer.com", shortLabel: "pokerstarsreplayer.com/hands/2d53618e51", fires: 27 }
+    ];
+
+    let muralTab = "fires";
+    let muralHands = loadLocalHands();
+    let firedIds = new Set(JSON.parse(localStorage.getItem("antiltote_fired_hands_v22") || "[]"));
+
+    function loadLocalHands() {
+      try {
+        const s = JSON.parse(localStorage.getItem("antiltote_mural_v22") || "null");
+        if (Array.isArray(s) && s.length > 0) return s;
+      } catch {}
+      return SEED_HANDS.map(h => ({ ...h }));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderMural() {
+      const wrap = document.getElementById("muralContent");
+      const t = I18N[currentLang];
+      const sorted = [...muralHands].sort((a, b) =>
+        muralTab === "recent" ? (b.id - a.id) : ((b.fires - a.fires) || (b.id - a.id))
+      );
+
+      wrap.innerHTML = `<div class="hands-grid">${sorted.map((h, idx) => {
+        const voted = firedIds.has(h.id);
+        const rankLabel = muralTab === "recent" ? `#${h.id}` : `#${idx + 1}`;
+        return `
+          <article class="hand-item">
+            <div class="hand-top">
+              <span class="replayer-badge">🎬 ${escapeHtml(h.sourceHost || "replayer")}</span>
+              <span class="hand-num">${rankLabel}</span>
+            </div>
+            <a class="hand-code" href="${escapeHtml(h.replayerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.shortLabel || h.replayerUrl)}</a>
+            <div class="hand-actions">
+              <a class="replay-btn" href="${escapeHtml(h.replayerUrl)}" target="_blank" rel="noopener noreferrer">${t.watchReplayer}</a>
+              <button class="fire-btn ${voted ? "voted" : ""}" type="button" data-fire-id="${h.id}" aria-pressed="${voted ? "true" : "false"}">🔥 ${h.fires}</button>
+            </div>
+          </article>`;
+      }).join("")}</div>`;
+    }
+
+    async function syncMural() {
+      if (!MURAL_API_URL) { renderMural(); return; }
+      try {
+        const q = new URLSearchParams({ sort: muralTab === "recent" ? "recent" : "fires" });
+        const res = await fetch(`${MURAL_API_URL}/api/hands?${q}`);
+        const json = await res.json();
+        if (json.ok && Array.isArray(json.items)) muralHands = json.items;
+      } catch {}
+      renderMural();
+    }
+
+    document.querySelectorAll("[data-mural-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mural-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        muralTab = btn.dataset.muralTab;
+        syncMural();
+      });
+    });
+
+    document.getElementById("muralContent").addEventListener("click", async (e) => {
+      const fireBtn = e.target.closest("[data-fire-id]");
+      if (!fireBtn) return;
+      const id = Number(fireBtn.dataset.fireId);
+      const item = muralHands.find(h => h.id === id);
+      if (!item) return;
+
+      const wasVoted = firedIds.has(id);
+      const delta = wasVoted ? -1 : 1;
+      if (wasVoted) {
+        firedIds.delete(id);
+        item.fires = Math.max(1, item.fires - 1);
+      } else {
+        firedIds.add(id);
+        item.fires += 1;
+      }
+      localStorage.setItem("antiltote_fired_hands_v22", JSON.stringify([...firedIds]));
+      renderMural();
+
+      if (MURAL_API_URL) {
+        try {
+          await fetch(`${MURAL_API_URL}/api/hands/${id}/fire`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ delta })
+          });
+        } catch {}
+      } else {
+        localStorage.setItem("antiltote_mural_v22", JSON.stringify(muralHands));
+      }
+    });
+
+    document.getElementById("muralForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("muralFeedback");
+      const t = I18N[currentLang];
+      const parsed = parseReplayerUrl(document.getElementById("inUrl").value);
+
+      if (!parsed) {
+        fb.style.color = "#DC2626";
+        fb.textContent = t.errBadUrl;
+        return;
+      }
+
+      if (MURAL_API_URL) {
+        try {
+          const res = await fetch(`${MURAL_API_URL}/api/hands`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ replayerUrl: parsed.replayerUrl })
+          });
+          const data = await res.json();
+          if (!data.ok) { fb.style.color = "#DC2626"; fb.textContent = "⚠️ " + (data.error || "Error"); return; }
+          await syncMural();
+          fb.style.color = "#059669";
+          fb.textContent = data.duplicated ? t.okDup(parsed.shortLabel) : t.okPosted(parsed.shortLabel);
+        } catch {
+          fb.style.color = "#DC2626"; fb.textContent = t.errOffline; return;
+        }
+      } else {
+        const existing = muralHands.find(h => h.replayerUrl.toLowerCase() === parsed.replayerUrl.toLowerCase());
+        if (existing) {
+          existing.fires += 1;
+          localStorage.setItem("antiltote_mural_v22", JSON.stringify(muralHands));
+          renderMural();
+          fb.style.color = "#059669";
+          fb.textContent = t.okDup(parsed.shortLabel);
+        } else {
+          const nextId = Math.max(0, ...muralHands.map(h => h.id)) + 1;
+          muralHands.unshift({ id: nextId, ...parsed, fires: 1 });
+          localStorage.setItem("antiltote_mural_v22", JSON.stringify(muralHands));
+          muralTab = "recent";
+          document.querySelectorAll("[data-mural-tab]").forEach(b => b.classList.toggle("active", b.dataset.muralTab === "recent"));
+          renderMural();
+          fb.style.color = "#059669";
+          fb.textContent = t.okPosted(parsed.shortLabel);
+        }
+      }
+      document.getElementById("inUrl").value = "";
+    });
+
+    // === v1.1 LAB IDEA VOTES (Toggleable +1 / -1) ===
+    const votedIdeas = new Set(JSON.parse(localStorage.getItem("antiltote_ideas_v21") || "[]"));
+    const ideaCounts = {};
+    const ideaFb = document.getElementById("ideaFeedback");
+
+    function paintIdeaButton(btn) {
+      const id = btn.dataset.idea;
+      const isVoted = votedIdeas.has(id);
+      const count = ideaCounts[id] ?? Number(btn.dataset.base || 0);
+      btn.classList.toggle("voted", isVoted);
+      btn.setAttribute("aria-pressed", isVoted ? "true" : "false");
+      btn.querySelector(".chk").textContent = isVoted ? "✓ " : "";
+      btn.querySelector(".cnt").textContent = String(count);
+    }
+
+    document.querySelectorAll("[data-idea]").forEach(btn => {
+      const id = btn.dataset.idea;
+      const base = Number(btn.dataset.base || 0);
+      ideaCounts[id] = base + (votedIdeas.has(id) ? 1 : 0);
+      paintIdeaButton(btn);
+
+      btn.addEventListener("click", async () => {
+        const t = I18N[currentLang];
+        const wasVoted = votedIdeas.has(id);
+        const delta = wasVoted ? -1 : 1;
+        if (wasVoted) {
+          votedIdeas.delete(id);
+          ideaCounts[id] = Math.max(0, (ideaCounts[id] || 0) - 1);
+          ideaFb.style.color = "#64748B";
+          ideaFb.textContent = t.ideaUnvoted;
+        } else {
+          votedIdeas.add(id);
+          ideaCounts[id] = (ideaCounts[id] || 0) + 1;
+          ideaFb.style.color = "#059669";
+          ideaFb.textContent = t.ideaVoted;
+        }
+        localStorage.setItem("antiltote_ideas_v21", JSON.stringify([...votedIdeas]));
+        paintIdeaButton(btn);
+
+        if (MURAL_API_URL) {
+          try {
+            const res = await fetch(`${MURAL_API_URL}/api/ideas/${id}/vote`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ delta })
+            });
+            const data = await res.json();
+            if (data.ok && typeof data.votes === "number") {
+              ideaCounts[id] = data.votes;
+              paintIdeaButton(btn);
+            }
+          } catch {}
+        }
+      });
+    });
+
+    async function syncIdeaVotes() {
+      if (!MURAL_API_URL) return;
+      try {
+        const res = await fetch(`${MURAL_API_URL}/api/ideas`);
+        const json = await res.json();
+        if (json.ok && json.votes) {
+          document.querySelectorAll("[data-idea]").forEach(btn => {
+            const id = btn.dataset.idea;
+            if (typeof json.votes[id] === "number") {
+              ideaCounts[id] = json.votes[id];
+              paintIdeaButton(btn);
+            }
+          });
+        }
+      } catch {}
+    }
+
+    applySiteLanguage(currentLang);
+    syncMural();
+    syncIdeaVotes();
+  </script>
+</body>
+</html>

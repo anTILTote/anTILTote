@@ -1,0 +1,21 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.cache
+.vs/
+
+# Local runtime/export artifacts & large release binaries (uploaded to GitHub Releases, not Git history!)
+Atestados/
+release/Atestados/
+release/brand_kit/
+release/staging/
+release/publish/
+release/*.tmp
+release/*.exe
+release/*.zip
+
+# Internal local publishing playbook (keep private, do not push to public repo)
+GUIA_PUBLICACAO_ZERO_CUSTO.md

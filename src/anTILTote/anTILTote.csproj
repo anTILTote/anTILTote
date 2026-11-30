@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- WFO0003 is WinForms-entry-point only; WPF entry point uses app.manifest PerMonitorV2 -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\anTILTote.ico</ApplicationIcon>
+
+    <!-- Clean Independent Assembly Metadata (Zero PII / Zero External Brands) -->
+    <AssemblyName>anTILTote</AssemblyName>
+    <RootNamespace>AnTiltOte</RootNamespace>
+    <Product>anTILTote</Product>
+    <Title>anTILTote — O Antídoto Contra o River de 2,27% (1-Outer)</Title>
+    <Description>Micro-app portátil open-source de máscaras visuais anti-tilt 60fps para Windows.</Description>
+    <Company>anTILTote Open Source</Company>
+    <Copyright>Copyright (c) 2026 anTILTote Contributors (MIT License)</Copyright>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Deterministic & Privacy-Hardened Builds (no local paths in binary/PDB) -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src/anTILTote/</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+
+    <!-- Portable Single-File Self-Contained Defaults (win-x64) -->
+    <RuntimeIdentifier Condition="'$(PublishSingleFile)' == 'true'">win-x64</RuntimeIdentifier>
+    <SelfContained Condition="'$(PublishSingleFile)' == 'true'">true</SelfContained>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="..\..\assets\anTILTote.ico" Link="Assets\anTILTote.ico" />
+    <Resource Include="..\..\assets\anTILTote_256.png" Link="Assets\anTILTote_256.png" />
+  </ItemGroup>
+
+</Project>

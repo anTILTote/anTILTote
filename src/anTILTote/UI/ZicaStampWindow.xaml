@@ -1,0 +1,128 @@
+<Window x:Class="AnTiltOte.UI.ZicaStampWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True">
+
+    <!-- Pure transparent outer host (Background=Null -> click-through outside the tilted stamp, ZERO interference with green trigger zones!) -->
+    <Grid x:Name="RootHost">
+        <!-- Unified Vector Stage (234x146): hosts the 196x78 StampCard with exact mathematical headroom for +-15 deg tilt + shadow -> ZERO clipping! -->
+        <Viewbox Stretch="Uniform" StretchDirection="Both">
+            <Grid Width="234" Height="146" ClipToBounds="False">
+                <Border x:Name="StampCard"
+                        Width="196"
+                        Height="78"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        RenderTransformOrigin="0.5,0.5"
+                        Background="#F2FAF7EC"
+                        BorderBrush="#DC2626"
+                        BorderThickness="2.8"
+                        CornerRadius="13"
+                        Padding="6,4">
+                    <Border.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="StampScale" ScaleX="1" ScaleY="1"/>
+                            <RotateTransform x:Name="StampTilt" Angle="-8"/>
+                        </TransformGroup>
+                    </Border.RenderTransform>
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="9" ShadowDepth="2" Opacity="0.38"/>
+                    </Border.Effect>
+
+                    <Grid>
+                        <Border x:Name="InnerDashFrame"
+                                BorderBrush="#DC2626"
+                                BorderThickness="1.25"
+                                CornerRadius="8.5"
+                                Padding="6,3">
+                            <!-- Inner DownOnly Viewbox guarantees icon + title + subtitle scale together cleanly with ZERO truncation! -->
+                            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,1">
+                                    <Border x:Name="StampIconBadge"
+                                            Width="30"
+                                            Height="30"
+                                            CornerRadius="15"
+                                            Background="#1D4ED8"
+                                            VerticalAlignment="Center"
+                                            Margin="0,0,8,0">
+                                        <!-- Nested Viewbox keeps every glyph centered & unclipped inside the circle -->
+                                        <Viewbox Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock x:Name="StampIcon"
+                                                       Text="★"
+                                                       Foreground="#FFFFFF"
+                                                       FontFamily="Segoe UI Symbol"
+                                                       FontWeight="Black"
+                                                       FontSize="18"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"/>
+                                        </Viewbox>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="StampTitle"
+                                                   Text="ZICADO!"
+                                                   Foreground="#B91C1C"
+                                                   FontWeight="Black"
+                                                   FontSize="15"
+                                                   TextWrapping="NoWrap"
+                                                   HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="StampSub"
+                                                   Text="SEM OUTS AQUI"
+                                                   Foreground="#1E293B"
+                                                   FontWeight="ExtraBold"
+                                                   FontSize="9.2"
+                                                   Margin="0,1,0,0"
+                                                   TextWrapping="NoWrap"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- Hover Resize Chrome flush against StampCard border — ONLY Top-Left corner grip (zero extra footprint!) -->
+                        <Grid x:Name="HoverResizeChrome" Visibility="Collapsed" Margin="-7,-5">
+                            <Rectangle RadiusX="11"
+                                       RadiusY="11"
+                                       Stroke="#38BDF8"
+                                       StrokeThickness="1.8"
+                                       StrokeDashArray="4 2"
+                                       Fill="Transparent"
+                                       IsHitTestVisible="False"/>
+
+                            <Border x:Name="GripTopLeft"
+                                    Width="17"
+                                    Height="17"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    Background="#38BDF8"
+                                    CornerRadius="11,0,6,0"
+                                    Cursor="SizeNWSE"
+                                    MouseLeftButtonDown="GripTopLeft_MouseLeftButtonDown">
+                                <TextBlock Text="⤡" Foreground="#0B0E14" FontSize="10" FontWeight="Black"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- Crisp Peek Outline flush against StampCard border (shown when holding F9) -->
+                        <Rectangle x:Name="PeekOutline"
+                                   Visibility="Collapsed"
+                                   Margin="-7,-5"
+                                   RadiusX="11"
+                                   RadiusY="11"
+                                   Stroke="#34D399"
+                                   StrokeThickness="1.8"
+                                   StrokeDashArray="4 3"
+                                   Fill="Transparent"
+                                   IsHitTestVisible="False"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</Window>

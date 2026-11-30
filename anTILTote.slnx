@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/anTILTote/anTILTote.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/anTILTote.Tests/anTILTote.Tests.csproj" />
+  </Folder>
+</Solution>

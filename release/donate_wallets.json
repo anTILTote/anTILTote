@@ -1,0 +1,71 @@
+{
+  "note": "Opcional: substitua SEU_PERFIL_AQUI / SUA_CARTEIRA_AQUI apenas nas opções que quiser exibir. Cada opção preenchida gera QR Code 100% offline automaticamente no modal '1 BB pro Capilé'! Entradas não preenchidas ficam ocultas.",
+  "links": [
+    {
+      "platform": "LivePix (Pix BR)",
+      "url": "https://livepix.gg/antiltote",
+      "note": "Pix instantâneo · maior credibilidade BR"
+    },
+    {
+      "platform": "Ko-fi (Global)",
+      "url": "https://ko-fi.com/antiltote",
+      "note": "0% taxa da plataforma · PayPal / Cartão"
+    }
+  ],
+  "wallets": [
+    {
+      "network": "Bitcoin (BTC)",
+      "symbol": "BTC",
+      "address": "bc1qpnxwyt67flad8eywrlhrgvfzncnmu30v83nxan",
+      "note": "Rede Bitcoin (SegWit)"
+    },
+    {
+      "network": "USDT / USDC (Tron · TRC-20)",
+      "symbol": "USDT-TRC20",
+      "address": "TDpc7W1VNGWb8FkTHgiUopygdH3dKMGE7n",
+      "note": "Rede Tron"
+    },
+    {
+      "network": "USDT / USDC (Solana · SPL)",
+      "symbol": "SOL / USDC",
+      "address": "ApGtQtbscdNHdKsU5pmosbiETvnFzrpzPitCb5TcD9BB",
+      "note": "Solana · taxa centavos · instantânea"
+    },
+    {
+      "network": "USDT / USDC (Base)",
+      "symbol": "USDC-BASE",
+      "address": "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745",
+      "note": "Base L2 · taxa quase zero"
+    },
+    {
+      "network": "USDT / USDC (BNB · BEP-20)",
+      "symbol": "USDT-BEP20",
+      "address": "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745",
+      "note": "BNB Smart Chain"
+    },
+    {
+      "network": "USDT / USDC (Polygon)",
+      "symbol": "USDC-POL",
+      "address": "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745",
+      "note": "Polygon PoS"
+    },
+    {
+      "network": "Ethereum (ETH · ERC-20)",
+      "symbol": "ETH",
+      "address": "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745",
+      "note": "Rede Ethereum"
+    },
+    {
+      "network": "USDT / USDC (Ethereum · ERC-20)",
+      "symbol": "USDT-ERC20",
+      "address": "0xdbDc402188093cdee47Db43c4C3E813CEd9C5745",
+      "note": "Ethereum ERC-20"
+    },
+    {
+      "network": "Litecoin (LTC)",
+      "symbol": "LTC",
+      "address": "SUA_CARTEIRA_AQUI",
+      "note": "Taxa centavos · rápido"
+    }
+  ]
+}

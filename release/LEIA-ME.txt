@@ -1,0 +1,45 @@
+======================================================================
+  anTILTote v1.0.0 — O Antídoto Oficial Contra o River de 2,27% (1-Outer)
+======================================================================
+
+COMO USAR EM 10 SEGUNDOS:
+1. Extraia esta pasta (ou copie anTILTote.exe para onde preferir).
+2. Dê duplo clique em anTILTote.exe (não precisa instalar nada!).
+3. Clique em "💊 TOMAR 1 DOSE DE TESTE AGORA!" para ver o Modo UTI ao vivo.
+4. Passe o mouse sobre a janela desejada e aperte Alt+A (ou Alt+C p/ Combo)!
+
+ATALHOS PADRÃO (clique e aperte para gravar novos em ⚙ Personalizar Tudo):
+  Alt + A            -> Aplica 1 dose no board (1 máscara por janela, ignora desktop vazio)
+  Alt + Z            -> Carimbo Zica nas 8 zonas de assento (empilha no mesmo lugar e aprende posição!)
+  Alt + S            -> Escudo vertical dedicado para Carta Gigante de revelação lenta
+  Alt + C            -> Modo Combo: blinda Board + Carta Gigante + Zica no Hero e no Vilão em 1 tecla!
+  Clique Normal      -> Clicar em qualquer animação ou carimbo fecha imediatamente
+  Shift + Q          -> Fecha a máscara ou toda a pilha de carimbos sob o mouse
+  Segurar F9         -> Espiar (deixa a máscara 95% cristalina e pausa o timer; solte para tampar!)
+  Arrastar / Bordas  -> Move e redimensiona AO VIVO (timer pausa e memoriza a posição/tamanho!)
+  Scroll na Máscara  -> Redimensiona mantendo proporção automaticamente
+  ✕ (Fechar janela)  -> Recolhe pra bandeja (clique em ⏻ ou Tray->Sair p/ encerrar)
+
+DICA — FILTRO DE JANELA OPCIONAL:
+Em ⚙ Personalizar Tudo -> "Filtro de Janela (opc.)", você pode deixar vazio
+(qualquer janela) ou digitar palavras-chave (ex.: Table, Blinds) para o app
+só disparar nas janelas cujo título contenha essas palavras.
+
+AVISO DO WINDOWS SMARTSCREEN:
+Como o anTILTote é um software open-source gratuito e independente, o
+Windows pode exibir "O Windows protegeu o computador" na primeira vez.
+Basta clicar em "Mais informações" -> "Executar assim mesmo".
+
+TRANSPARÊNCIA & PRIVACIDADE:
+- 100% offline · ZERO conexões de rede · ZERO telemetria
+- ZERO leitura de memória · ZERO OCR · ZERO hooks globais
+- Fecha automaticamente a animação se a janela-alvo minimizar ou fechar
+- Código fonte aberto sob Licença MIT
+
+SHA-256 (anTILTote.exe):
+5F4A35A8BF8A2D8DB6E446F98BA827311BCCB1FF50A29C9B9A3F6F7E4AD612D4
+
+ARQUIVO OPCIONAL donate_wallets.json:
+Suporta LivePix, Ko-fi, Buy Me a Coffee e carteiras cripto. Mantido
+limpo com placeholders ("SEU_PERFIL_AQUI" / "SUA_CARTEIRA_AQUI").
+Entradas não preenchidas permanecem automaticamente ocultas no app.
