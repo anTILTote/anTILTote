@@ -97,7 +97,7 @@ public static class SelfTestRunner
                 mainWin.Close();
 
                 DonateWalletsConfig testDonate = DonateWalletsConfig.CreateDefaultTemplate();
-                testDonate.Links[0].Url = "https://livepix.gg/antiltote";
+                testDonate.Links[0].Url = "https://livepix.gg/lfc1";
                 UI.CapileModalWindow capileWin = new(testDonate, AppLanguage.PtBr);
                 capileWin.Close();
 

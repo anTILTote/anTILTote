@@ -58,7 +58,7 @@ Get-FileHash .\anTILTote.exe -Algorithm SHA256
 ```
 
 - **SHA-256 (`anTILTote.exe` v1.0.0):**
-  `C3AD2FB5D731B8FC6F3E4E1C5E49C28709494B2C22128BE36BA7C907C5C61E81`
+  `3EA325C93425BB0077702E8917BB40013D8E624737F90210D7A643C95DEBA930`
 
 > **Nota sobre o Windows SmartScreen:** Apps open-source gratuitos recém-lançados sem certificado pago podem exibir *"O Windows protegeu o computador"* na primeira execução. Clique em **Mais informações → Executar assim mesmo**, ou compile diretamente a partir deste código fonte abaixo.
 

@@ -80,7 +80,7 @@ public sealed class DonateWalletsConfig
         Note = "Built-in official tip links and crypto addresses (100% optional, offline QR generation).",
         Links =
         [
-            new DonateLinkEntry { Platform = "LivePix (Pix BR)", Url = "https://livepix.gg/antiltote", Note = "Pix instantâneo · Brasil" },
+            new DonateLinkEntry { Platform = "LivePix (Pix BR)", Url = "https://livepix.gg/lfc1", Note = "Pix instantâneo · Brasil" },
             new DonateLinkEntry { Platform = "Ko-fi (Global)", Url = "https://ko-fi.com/antiltote", Note = "0% platform fee · Card / Apple Pay" }
         ],
         Wallets =

@@ -97,7 +97,7 @@ public sealed class ConfigAndStatsPersistenceTests
         Assert.Empty(template.GetActiveLinks());
 
         // Accept valid HTTPS LivePix / Ko-fi links
-        template.Links[0].Url = "https://livepix.gg/antiltote";
+        template.Links[0].Url = "https://livepix.gg/lfc1";
         template.Links[1].Url = "https://ko-fi.com/antiltote";
         IReadOnlyList<DonateLinkEntry> activeLinks = template.GetActiveLinks();
         Assert.Equal(2, activeLinks.Count);
@@ -116,7 +116,7 @@ public sealed class ConfigAndStatsPersistenceTests
             ConfigStore store = new(tempDir);
             DonateWalletsConfig loaded = store.LoadDonateWallets(tempDir);
             Assert.Equal(2, loaded.GetActiveLinks().Count);
-            Assert.Contains(loaded.GetActiveLinks(), l => l.Url == "https://livepix.gg/antiltote");
+            Assert.Contains(loaded.GetActiveLinks(), l => l.Url == "https://livepix.gg/lfc1");
             Assert.Contains(loaded.GetActiveLinks(), l => l.Url == "https://ko-fi.com/antiltote");
             Assert.Equal(8, loaded.GetActiveWallets().Count);
         }

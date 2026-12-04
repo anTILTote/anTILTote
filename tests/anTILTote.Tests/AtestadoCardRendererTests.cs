@@ -115,7 +115,7 @@ public sealed class AtestadoCardRendererTests
     }
 
     [Theory]
-    [InlineData("https://livepix.gg/antiltote")]
+    [InlineData("https://livepix.gg/lfc1")]
     [InlineData("bc1qexamplebitcoinaddress1234567890")]
     public void QrCodeRenderer_ProducesValidOffline220x220QrBitmap(string payload)
     {
